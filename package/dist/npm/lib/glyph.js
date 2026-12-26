@@ -1,0 +1,12 @@
+var e={classic:[`000000000000000000000000`,`000018180000000000000000`,`000018180000001818000000`,`00000000007e7e0000000000`,`00003c060606063c00000000`,`00000018187e7e1818000000`,`0000003c666666663c000000`,`0000181818181818187e7e00`,`0000007e06063e06067e7e00`,`000066663c3c183c3c666600`,`00006666667e7e66663c1800`,`000036367f6c6c6cfe6c6c00`,`0000c6c6c6c6d6fefeeec600`],lines:[`000000000000000000000000`,`000000040808102020000000`,`010202040808102020408080`,`0306060c1818306060c08181`,`0306062c1818386464c08181`,`8346462c1818386464c28181`,`c366663c18183c6666c38181`],blocks:[`000000000000000000000000`,`000022000000220000002200`,`880022008800220088002200`,`aa00aa00aa00aa00aa00aa00`,`aa44aa11aa44aa11aa44aa11`,`aa55aa55aa55aa55aa55aa55`],strokes:[`0000000000ffff0000000000`,`00000001071ff8e080000000`,`000003070e1c3870e0c00000`,`00060e0c0c18183030706000`,`181818181818181818181818`,`006070303018180c0c0e0600`,`0000c0e070381c0e07030000`,`00000080e0f81f0701000000`],halves:[`f0f0f0f0f0f0f0f0f0f0f0f0`,`0080c0c0e0f0f0f8fcfcfeff`,`000000000000ffffffffffff`,`00010303070f0f1f3f3f7fff`,`0f0f0f0f0f0f0f0f0f0f0f0f`,`ff7f3f3f1f0f0f0703030100`,`ffffffffffff000000000000`,`fffefcfcf8f0f0e0c0c08000`]},t={glyphDot:`float glyphDot(uvec3 sign, ivec2 at) {
+    int i = clamp(at.y, 0, 11) * 8 + clamp(at.x, 0, 7);
+    return float(sign[i >> 5] >> (i & 31) & 1u);
+  }`,glyph:`float glyph(uvec3 sign, vec2 place, float pixel) {
+    vec2 at = place * vec2(8., 12.) - .5, from = floor(at), part = at - from;
+    ivec2 dot = ivec2(from);
+    float ink = mix(
+      mix(glyphDot(sign, dot), glyphDot(sign, dot + ivec2(1, 0)), part.x),
+      mix(glyphDot(sign, dot + ivec2(0, 1)), glyphDot(sign, dot + 1), part.x), part.y);
+    return clamp((ink - .5) / min(12. * pixel, 1.) + .5, 0., 1.);
+  }`},n=e=>[...e].reduce((e,t)=>e+parseInt(t,16).toString(2).replaceAll(`0`,``).length,0)/96,r=e=>`uvec3(${[0,8,16].map(t=>`0x${e.slice(t,t+8).match(/../g).toReversed().join(``)}u`).join()})`;function i(t,i){let a=e[t],o=(e,t)=>`${e}[${t.length}](${t.join()})`;return{count:a.length,glsl:`uvec3 $${i}(int i) { return ${o(`uvec3`,a.map(r))}[i]; }
+    float $${i}Ink(int i) { return ${o(`float`,a.map(e=>n(e).toFixed(3)))}[i]; }`}}export{i as n,t};

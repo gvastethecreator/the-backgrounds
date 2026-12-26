@@ -3,3 +3,9 @@ declare module "virtual:pieces" {
   const pieces: Readonly<Record<string, () => Promise<{ default: import("./piece.ts").Piece }>>>;
   export default pieces;
 }
+
+declare module "virtual:effects" {
+  type Factory = (options: Record<string, unknown>) => import("./piece.ts").Effect;
+  const effects: Readonly<Record<string, () => Promise<{ default: Factory }>>>;
+  export default effects;
+}

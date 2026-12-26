@@ -85,13 +85,46 @@ import "the-backgrounds/element";
 
 ## With effects
 
-The effects of [the site](https://backgrounds.gvaste.dev), such as Bloom or Grain, come in a plan. Export your background there as HTML and copy its `plan`, all that is between `const plan =` and the end of that script, into a file of yours:
+Import one function per effect from `the-backgrounds/effects/<id>`. The list runs in order. Use any effect more than once. Each call takes its own controls, a `variant` (the first by default) and `mix` (0 to 1, default 1). Your editor lists the options and limits.
 
-```ts
-import type { Plan } from "the-backgrounds";
+```tsx
+import { Plasma } from "the-backgrounds/react/plasma";
+import bloom from "the-backgrounds/effects/bloom";
+import grain from "the-backgrounds/effects/grain";
 
-export const plan: Plan = { /* what you copied */ };
+export function Sky() {
+  return <Plasma style={{ position: "fixed" }} variant="ember"
+    effects={[bloom({ strength: 0.4 }), grain({ mix: 0.7 })]} />;
+}
 ```
+
+Change the list as it plays. Without React, use the same list with `mount` and `set` on the layer above.
+
+```js
+import { mount } from "the-backgrounds";
+import plasma from "the-backgrounds/plasma";
+import bloom from "the-backgrounds/effects/bloom";
+import grain from "the-backgrounds/effects/grain";
+
+const player = mount(document.querySelector("#background"), plasma, {
+  variant: "ember", effects: [bloom({ strength: 0.4 }), grain()],
+});
+player.set({ effects: [grain(), bloom({ variant: "neon" }), grain({ mix: 0.2 })] });
+// player.set({ effects: [] }) removes them all.
+```
+
+With the element registered, write the list as JSON. Use `setAttribute("effects", JSON.stringify(list))` to change it. Points and palettes inside the list are arrays, as in JavaScript.
+
+```html
+<the-background piece="plasma" variant="ember" style="position:fixed"
+  effects='[{"effect":"bloom","strength":0.4},{"effect":"grain"}]'></the-background>
+```
+
+The first effect loads the compiler that joins the shaders. The rest share it. A background alone uses its precompiled shaders. A component added by shadcn already accepts the same list.
+
+### With a plan
+
+`planOf(piece, look)` from `the-backgrounds` gives the plan for the same values as `mount`. You can also play a plan you already have, such as the value of `const plan` in an exported HTML file.
 
 ```tsx
 import { Background } from "the-backgrounds/react";

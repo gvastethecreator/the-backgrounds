@@ -16,14 +16,15 @@ pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
 
 ```tsx
 import { Plasma } from "the-backgrounds/react/plasma";
+import bloom from "the-backgrounds/effects/bloom";
 
 <section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
-  <Plasma variant="ember" reach={120} />
+  <Plasma variant="ember" reach={120} effects={[bloom({ strength: 0.4 })]} />
   <h1>Hello</h1>
 </section>
 ```
 
-One component for each background, with its controls as props, between 8 and 13 KB each with gzip. There is also a function for any page, an HTML element, `<the-background piece="plasma">`, and a registry for shadcn. [How to use it](package/README.md).
+One component for each background, with its controls as props, between 8 and 13 KB each with gzip before effects. Pass an ordered list of effects, each with its own variant, controls and mix. There is also a function for any page, an HTML element, `<the-background piece="plasma">`, and a registry for shadcn. [How to use it](package/README.md).
 
 ## In a program of your own
 

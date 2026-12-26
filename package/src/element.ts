@@ -1,9 +1,10 @@
 /** `<the-background piece="plasma" variant="ember" reach="120"></the-background>` */
 import type { Control, Value } from "../../engine/contract.ts";
 import type { PlayerOptions } from "../../engine/player/mount.ts";
+import effects from "virtual:effects";
 import pieces from "virtual:pieces";
 import { mount, type Player } from "./mount.ts";
-import { fallbackOf, LOOK, type Piece } from "./piece.ts";
+import { fallbackOf, LOOK, type AnyLook, type Piece } from "./piece.ts";
 
 export interface TheBackgroundElement extends HTMLElement {
   /** Once its piece has arrived. */
@@ -33,6 +34,15 @@ const READ: { [kind in Control["kind"]]?: (text: string) => Value } = {
 /** HTML does not tell capitals, and `max-fps` is easier to read. */
 const plain = (name: string) => name.replaceAll("-", "").toLowerCase();
 
+async function stackOf(text: string | null) {
+  if (text === null) return [];
+  const list: { effect: string }[] = JSON.parse(text);
+  return Promise.all(list.map(async ({ effect, ...options }) => {
+    if (!Object.hasOwn(effects, effect)) throw new Error(`There is no effect called "${effect}".`);
+    return (await effects[effect]!()).default(options);
+  }));
+}
+
 const TAG = "the-background";
 
 // A server also imports this file.
@@ -41,7 +51,7 @@ if (typeof customElements !== "undefined" && !customElements.get(TAG)) {
     TAG,
     class extends HTMLElement implements TheBackgroundElement {
       player: Player | undefined;
-      #piece: Piece | undefined;
+      #revision = 0;
       #sheet = document.createElement("style");
       /** What cannot change without starting again, and the rest. */
       #started = "";
@@ -61,6 +71,7 @@ if (typeof customElements !== "undefined" && !customElements.get(TAG)) {
       }
 
       disconnectedCallback() {
+        this.#revision++;
         this.#watch.disconnect();
         this.#stop();
       }
@@ -93,21 +104,21 @@ if (typeof customElements !== "undefined" && !customElements.get(TAG)) {
       }
 
       async #refresh() {
-        const { id, button, limits } = this.#read();
+        const revision = ++this.#revision;
+        const { id, button, limits, look, paused } = this.#read();
         const start = JSON.stringify([id, button, limits]);
         try {
-          if (start === this.#started) {
-            if (this.player) this.#change(this.player, this.#piece!);
-            return;
-          }
-          this.#stop();
-          this.#started = start;
+          if (start !== this.#started) this.#stop();
           if (!id) return;
           if (!Object.hasOwn(pieces, id)) throw new Error(`There is no background called "${id}".`);
-          const { default: piece } = await pieces[id]!();
-          // It may have gone or changed meanwhile, or gone and come back.
-          if (this.#started !== start || this.player) return;
-          this.#begin(piece, button, limits);
+          const [{ default: piece }, effects] = await Promise.all([pieces[id]!(), stackOf(this.getAttribute("effects"))]);
+          if (revision !== this.#revision) return;
+          const own = { ...look(piece), effects };
+          if (this.player) this.#change(this.player, piece, own, paused);
+          else {
+            this.#started = start;
+            this.#begin(piece, button, limits, own, paused);
+          }
         } catch (error) {
           // A background is not worth an error in the page. With other attributes it may be right.
           if (!this.player) this.#started = "";
@@ -115,15 +126,16 @@ if (typeof customElements !== "undefined" && !customElements.get(TAG)) {
         }
       }
 
-      #begin(piece: Piece, button: boolean, { maxFps, maxPixels }: { maxFps: number; maxPixels: number }) {
-        const { look, paused } = this.#read();
-        const own = look(piece);
+      #begin(
+        piece: Piece, button: boolean,
+        { maxFps, maxPixels }: { maxFps: number; maxPixels: number },
+        own: AnyLook, paused: boolean,
+      ) {
         this.#dress(fallbackOf(piece, own));
         const options: PlayerOptions = { paused, ...(maxFps && { maxFps }), ...(maxPixels && { maxPixels }) };
         // Next to it and not inside, where the content of the page would cover it.
         const home = getComputedStyle(this).position === "fixed" ? document.body : this.parentElement;
         if (button && home) options.pauseButton = home;
-        this.#piece = piece;
         this.#shown = JSON.stringify(own);
         this.#paused = paused;
         this.player = mount(this, piece, own, options);
@@ -132,15 +144,13 @@ if (typeof customElements !== "undefined" && !customElements.get(TAG)) {
         this.player.ready.catch(console.warn);
       }
 
-      #change(player: Player, piece: Piece) {
-        const { look, paused } = this.#read();
+      #change(player: Player, piece: Piece, own: AnyLook, paused: boolean) {
         // Only if the page says so: the person has a button too.
         if (paused !== this.#paused) {
           this.#paused = paused;
           if (paused) player.pause();
           else player.play();
         }
-        const own = look(piece);
         const shown = JSON.stringify(own);
         if (shown === this.#shown) return;
         this.#shown = shown;

@@ -7,5 +7,5 @@
     "rootDir": "..",
     "outDir": "dist/npm/types"
   },
-  "include": ["src"]
+  "include": ["src/index.ts", "src/element.ts", "src/virtual.d.ts", "src/component.tsx", "src/react.tsx"]
 }

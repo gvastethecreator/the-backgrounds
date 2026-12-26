@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
 import { compile } from "../engine/compile/compile.ts";
-import type { Background, Control, Stop, Value } from "../engine/contract.ts";
+import type { Background, Control, Effect, Stop, Value } from "../engine/contract.ts";
 import { loadSources, moduleOf, pieceOf, readModule } from "./generate.ts";
+import { makeEffect } from "./src/effect.ts";
 import { planOf } from "./src/piece.ts";
 
 const { sources } = await loadSources();
@@ -30,7 +31,7 @@ const compiled = (definition: Background, values: Record<string, Value>, seed = 
   });
 };
 
-test.each(sources)("$id gives the plan of the compiler without it", async ({ id, name, definition }) => {
+test.each(sources)("$id matches the compiler alone and with a seeded stack", async ({ id, name, definition }) => {
   const piece = await readModule(moduleOf(pieceOf({ id, name, definition })));
 
   for (const [variant, { values, seed }] of Object.entries(definition.variants)) {
@@ -44,6 +45,25 @@ test.each(sources)("$id gives the plan of the compiler without it", async ({ id,
     const seed = whole(100);
     expect(planOf(piece, { ...values, seed, ...more })).toStrictEqual(compiled(definition, values, seed, more));
   }
+
+  const counts = new Map<string, number>();
+  const stack = Array.from({ length: 2 + whole(5) }, () => {
+    const { id, definition } = effects[whole(effects.length)]!;
+    const index = counts.get(id) ?? 0;
+    counts.set(id, index + 1);
+    const values = Object.fromEntries(Object.entries(definition.controls).map(([key, control]) => [key, anyValue(control)]));
+    const mix = random();
+    return {
+      use: { id: id + index, definition, mix, values },
+      effect: makeEffect(id, definition)({ ...values, mix }),
+    };
+  });
+  const seed = whole(100);
+  const values = Object.values(definition.variants)[0]!.values as Record<string, Value>;
+  const background = { id: "background", definition, seed, values };
+  expect(planOf(piece, { seed, effects: stack.map(({ effect }) => effect) })).toStrictEqual(
+    compile({ background, effects: stack.map(({ use }) => use) }),
+  );
 });
 
 test("a look goes over its variant, and says what it does not understand", async () => {
@@ -59,4 +79,19 @@ test("a look goes over its variant, and says what it does not understand", async
   expect(() => planOf(piece, { variant: "embers" })).toThrow(/no variant "embers".*ember/);
   expect(() => planOf(piece, { reahc: 40 })).toThrow(/no control called "reahc"/);
   expect(() => planOf(piece, { colors: [[0, "red"], [1, "#000"]] })).toThrow(/"red" is not a color/);
+});
+
+const { sources: effects } = await loadSources<Effect>("effects");
+
+const plasma = sources.find(({ id }) => id === "plasma")!;
+const ground = pieceOf(plasma);
+
+test.each(effects)("$id over Plasma matches the compiler for every variant", ({ id, definition }) => {
+  const effect = makeEffect(id, definition);
+  const base = plasma.definition.variants.ember!;
+  const background = { id: "background", definition: plasma.definition, values: base.values as Record<string, Value>, seed: 7 };
+  for (const [variant, { values }] of Object.entries(definition.variants)) {
+    const expected = compile({ background, effects: [{ id: id + "0", definition, values: values as Record<string, Value> }] });
+    expect(planOf(ground, { variant: "ember", seed: 7, effects: [effect({ variant })] })).toStrictEqual(expected);
+  }
 });

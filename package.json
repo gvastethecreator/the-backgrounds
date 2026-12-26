@@ -19,6 +19,7 @@
     "./element": "./package/dist/npm/element.js",
     "./element.js": "./package/dist/npm/element.js",
     "./react": "./package/dist/npm/react.js",
+    "./effects/*": "./package/dist/npm/effects/*.js",
     "./react/*": "./package/dist/npm/react/*.js",
     "./player": "./package/dist/modules/engine/player/index.js",
     "./contract": "./package/dist/modules/engine/contract.js",

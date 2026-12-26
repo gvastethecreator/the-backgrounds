@@ -1,1 +1,1 @@
-import{mount as e}from"./player.js";import{r}from"./piece.js";function n(n,t,i,a){let o=t,s={...i},c=e(n,r(o,s),a);return Object.assign(c,{set(e){let n={...s,...e},t=r(o,n);return s=n,c.update(t)}})}export{n as mount};
+import{mount as e}from"./player.js";import{i}from"./piece.js";function n(n,r,t,a){let o=r,s={...t},c=e(n,i(o,s),a);return Object.assign(c,{set(e){let n={...s,...e},r=i(o,n);return s=n,c.update(r)}})}export{n as mount};

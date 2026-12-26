@@ -7,9 +7,9 @@ the-backgrounds: animated WebGL2 backgrounds and effects, the engine that compil
 | Task | Do | Read |
 |---|---|---|
 | Put a background in a project, with values that can change | [Use the package](#use-the-package) | [package/README.md](package/README.md) |
-| Add effects to it | Export it from <https://backgrounds.gvaste.dev> and play its plan with the package | [the same](package/README.md#with-effects) |
+| Add effects to it | Pass an ordered list of `effects` | [the same](package/README.md#with-effects) |
 | One file with nothing to install | Export it there, or [write the file from Node](#write-the-file-from-node) | [docs/player.md](docs/player.md) |
-| Change the values of an effect while the page runs | [Compile in the page](#compile-in-the-page) | the file of the piece |
+| Change the values of an effect while the page runs | Replace the list in props, `player.set` or the JSON attribute | [Examples](package/README.md#with-effects) |
 | Play, edit or export scenes in a program | Install it and use its entries | [README.md](README.md#in-a-program-of-your-own) |
 | Change a file that was already exported | Nothing from here is needed | [docs/player.md](docs/player.md#change-an-exported-file) |
 | Take only the GLSL to another engine | Export "GLSL only", or `exportGlsl` | `engine/export/glsl.ts` |
@@ -50,16 +50,17 @@ pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
 
 ```tsx
 import { Plasma } from "the-backgrounds/react/plasma";
+import bloom from "the-backgrounds/effects/bloom";
 
 <section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
-  <Plasma variant="ember" reach={120} />
+  <Plasma variant="ember" reach={120} effects={[bloom({ strength: 0.4 })]} />
 </section>
 ```
 
 - The other ways, without React, as an HTML element, with shadcn and with effects, are in [package/README.md](package/README.md). The address of the CDN and the one of shadcn that it gives do not answer yet.
 - One background with its player is between 8 and 13 KB with gzip. `pnpm package` says each one.
 - The names and limits of the controls are in its types: `package/dist/npm/pieces/<id>.d.ts`, or `controls` in `shaders/backgrounds/<id>.ts`.
-- It has every background except those that take a photo or a video of the person. The effects only come inside a plan.
+- It has every background except those that take a photo or a video of the person. Each `the-backgrounds/effects/<id>` gives a function with typed controls, `variant` and `mix`. Only effects bring the compiler. The element loads the ones named in its JSON list.
 
 ## Make a plan
 
@@ -67,7 +68,7 @@ A `Scene` is one background and a list of effects, in order. Each has an `id`, a
 
 ### Compile in the page
 
-For what the components do not do: change the values of an effect while it plays, or play a piece of your own. It weighs around 20 KB with gzip, more than a component, because the compiler goes with it.
+For what the components do not do: play a piece of your own. It weighs around 20 KB with gzip, more than a component, because the compiler goes with it.
 
 ```ts
 import { catalog } from "the-backgrounds/catalog";
@@ -167,7 +168,7 @@ Do not run `npm publish`.
 - **Commit `package/dist/` with the change that made it.** Whoever installs from GitHub gets those files. `pnpm package` must leave nothing to commit.
 - **Never rename the id of a piece, a control, an option of a `choice` or a variant** that is already published. Saved projects and shared links have those names inside.
 - **Never rename an entry of `package.json`** or what `the-backgrounds/player` gives. Other programs import them. An entry and a background cannot have the same name: the build says so.
-- **In the package the names of the controls are props, attributes and types.** A background whose control has a name that the package uses, such as `variant` or `paused`, does not build. `cell`, `clock` and `settle` travel alone, so they can only use what they receive.
+- **In the package the names of the controls are props, attributes and types.** A background whose control has a name that the package uses, such as `variant`, `effects` or `paused`, does not build. `cell`, `clock` and `settle` travel alone, so they can only use what they receive.
 - **Raise `version`** of a piece with any visible change. Whoever opens an older project is then told.
 - **Node runs these files without a build.** Imports carry their `.ts`, and there is no `enum`, `namespace` or parameter property.
 - **`engine/player/` travels in every export.** It has no dependencies, and must stay within 6 KB with gzip. `bench/engine.ts` measures it. The one that reads files and knows `steps` is close to that limit. `pnpm check` measures the whole page: with Ocean it is almost at its 10 KB.

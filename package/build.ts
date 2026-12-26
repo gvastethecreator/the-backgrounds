@@ -7,6 +7,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { dirname, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, type Plugin } from "vite";
+import type { Effect } from "../engine/contract.ts";
 import { numbers } from "../engine/export/player.ts";
 import {
   agrees, componentOf, componentTypes, loadSources, moduleOf, pieceOf, piecesModule, pieceTypes, readModule,
@@ -29,6 +30,13 @@ const write = (path: string, text: string) => {
 const text = (path: string) => readFileSync(`${ROOT}/${path}`, "utf8");
 
 const { sources, left } = await loadSources();
+const { sources: effects, left: excluded } = await loadSources<Effect>("effects");
+left.push(...excluded);
+for (const { id, definition } of effects) {
+  for (const name of ["variant", "mix", "effect"]) {
+    if (name in definition.controls) throw new Error(`${id}: reserved control "${name}".`);
+  }
+}
 const { exports: entries } = JSON.parse(text("package.json")) as { exports: object };
 const hidden = sources.find(({ id }) => `./${id}` in entries);
 if (hidden) throw new Error(`A background cannot be called "${hidden.id}": the package has an entry with that name.`);
@@ -42,6 +50,15 @@ for (const source of sources) {
   write(`${OUT}/pieces/${id}.d.ts`, pieceTypes(source));
   write(`${OUT}/react/${id}.js`, componentOf(source));
   write(`${OUT}/react/${id}.d.ts`, componentTypes(source));
+}
+
+for (const source of effects) {
+  const { id } = source;
+  write(`${OUT}/effects/${id}.d.ts`, pieceTypes(source, true));
+  write(`${OUT}/effects/${id}.js`, `import definition from "../lib/effects/${id}.js";
+import { makeEffect } from "../lib/effect.js";
+export default makeEffect("${id}", definition);
+`);
 }
 
 const shared = { configFile: false, logLevel: "error", root: ROOT } as const;
@@ -67,13 +84,16 @@ const apart: Plugin = {
   name: "apart",
   enforce: "pre",
   resolveId(source, importer = "") {
-    if (source === "virtual:pieces") return `\0${source}`;
-    if (source.startsWith("./pieces/")) return { id: source, external: true };
+    if (source === "virtual:effects" || source === "virtual:pieces") return `\0${source}`;
+    if (source.startsWith("./pieces/") || source.startsWith("./effects/")) return { id: source, external: true };
     if (!source.endsWith("/engine/player/mount.ts")) return;
     // All that ask for it end in `lib/`, like the player.
     return { id: /src[\\/]plan\.ts$/.test(importer) ? "./player-media.js" : "./player.js", external: true };
   },
-  load: (id) => (id === "\0virtual:pieces" ? piecesModule(sources) : undefined),
+  load(id) {
+    if (id === "\0virtual:pieces") return piecesModule(sources);
+    if (id === "\0virtual:effects") return piecesModule(effects, "effects");
+  },
 };
 
 /** React has to know which files only live in the browser. */
@@ -91,6 +111,8 @@ await Promise.all([
       target: "es2022",
       lib: {
         entry: {
+          ...Object.fromEntries(effects.map(({ id }) => [`lib/effects/${id}`, `${ROOT}/shaders/effects/${id}.ts`])),
+          "lib/effect": `${HERE}/src/effect.ts`,
           index: `${HERE}/src/index.ts`,
           element: `${HERE}/src/element.ts`,
           react: `${HERE}/src/react.tsx`,
@@ -142,6 +164,13 @@ for (const [name, item] of Object.entries(registryOf(sources, version))) {
 
 const weights = await Promise.all(sources.map(async ({ id }) => ({ id, kilobytes: await weigh(id) })));
 for (const { id, kilobytes } of weights) console.log(`${kilobytes.toFixed(1)} KB  ${id}`);
+const plasma = weights.find(({ id }) => id === "plasma")!.kilobytes;
+const compiler = await weigh("plasma", "compiler") - plasma;
+console.log(`${compiler.toFixed(2)} KB  shared compiler with gzip`);
+for (const stack of [["bloom"], ["bloom", "grain", "vignette"]]) {
+  const size = await weigh("plasma", stack);
+  console.log(`${size.toFixed(2)} KB  plasma + ${stack.join(" + ")} (+${(size - plasma).toFixed(2)} KB)`);
+}
 if (left.length) console.log(`Not in the package, because they take a file: ${left.join(", ")}.`);
 const heavy = weights.filter(({ kilobytes }) => kilobytes > MOST);
 if (heavy.length) throw new Error(`Over ${MOST} KB: ${heavy.map(({ id }) => id).join(", ")}.`);
@@ -159,15 +188,21 @@ ${part}`;
 }
 
 /** What a page downloads for one background without React: it, the player and what joins them. */
-async function weigh(id: string): Promise<number> {
+async function weigh(id: string, stack: string[] | "compiler" = []): Promise<number> {
   const entry = "\0page";
+  const modules = stack === "compiler"
+    ? `import {makeEffect} from ${JSON.stringify(`${OUT}/lib/effect.js`)};window.makeEffect=makeEffect;`
+    : stack.map((name, i) => `import e${i} from ${JSON.stringify(`${OUT}/effects/${name}.js`)};`).join("");
+  const look = stack !== "compiler" && stack.length ? `,{effects:[${stack.map((_, i) => `e${i}()`)}]}` : "";
   const page: Plugin = {
     name: "page",
     resolveId: (source) => (source === entry ? source : undefined),
-    load: (source) =>
-      source === entry
-        ? `import{mount}from${JSON.stringify(`${OUT}/index.js`)};import piece from${JSON.stringify(`${OUT}/pieces/${id}.js`)};mount(document.body,piece);`
-        : undefined,
+    load: (source) => source === entry ? `
+      import {mount} from ${JSON.stringify(`${OUT}/index.js`)};
+      import piece from ${JSON.stringify(`${OUT}/pieces/${id}.js`)};
+      ${modules}
+      mount(document.body,piece${look});
+    ` : undefined,
   };
   const result = await build({
     ...shared,

@@ -1,18 +1,18 @@
-/** What the package has of each background, written from its file in `shaders/backgrounds/`. */
+/** What the package has of each piece, written from its file in `shaders/`. */
 import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { compile } from "../engine/compile/compile.ts";
-import type { Background, Control, Stop, Value } from "../engine/contract.ts";
+import type { Background, Control, Effect, Stop, Value } from "../engine/contract.ts";
 import { creditsOf } from "../engine/export/credits.ts";
 import { type CompiledPass, type Drawing, LOOK, type Piece, planOf } from "./src/piece.ts";
 
-const FOLDER = resolve(import.meta.dirname, "../shaders/backgrounds");
+const SHADERS = resolve(import.meta.dirname, "../shaders");
 
 /** Names that a component or the element has already. `style` too, but that one has a way: see `propOf`. */
 const TAKEN: readonly string[] = [
-  ...LOOK,
+  ...LOOK, "effects",
   "piece", "className", "fallback", "paused", "pauseButton", "maxFps", "maxPixels", "adapt", "children", "ref", "key",
   "id", "class", "title", "hidden", "lang", "dir", "slot", "part", "role",
 ];
@@ -20,25 +20,26 @@ const TAKEN: readonly string[] = [
 /** The name of a control in React and in the element. */
 export const propOf = (control: string) => (control === "style" ? "pieceStyle" : control);
 
-export interface Source {
+export interface Source<T = Background> {
   id: string;
   /** `night-lights` is `NightLights`. */
   name: string;
-  definition: Background;
+  definition: T;
 }
 
-/** Every background that can go in the package, and those that cannot because they take a file of the person. */
-export async function loadSources(): Promise<{ sources: Source[]; left: string[] }> {
+/** Every piece that can go in the package, and those that cannot because they take a file of the person. */
+export async function loadSources<T extends Background | Effect = Background>(folder = "backgrounds") {
+  const directory = resolve(SHADERS, folder);
   const all = await Promise.all(
-    readdirSync(FOLDER)
+    readdirSync(directory)
       .filter((file) => file.endsWith(".ts"))
-      .map(async (file): Promise<Source> => {
+      .map(async (file): Promise<Source<T>> => {
         const id = file.slice(0, -3);
-        const { default: definition } = await import(pathToFileURL(`${FOLDER}/${file}`).href);
+        const { default: definition } = await import(pathToFileURL(`${directory}/${file}`).href);
         return { id, name: id.replace(/(?:^|-)(\w)/g, (_, letter: string) => letter.toUpperCase()), definition };
       }),
   );
-  const withFile = ({ definition }: Source) =>
+  const withFile = ({ definition }: Source<T>) =>
     Object.values(definition.controls).some(({ kind }) => kind === "media");
   return {
     sources: all.filter((source) => !withFile(source)),
@@ -153,13 +154,13 @@ const helpOf = (control: Control, usual: Value) => {
 const HEAD = "// Written by `package/build.ts`.\n";
 
 /** The types of a piece, with what each control does in its comment. */
-export function pieceTypes({ name, definition: { about, controls, variants } }: Source): string {
+export function pieceTypes({ name, definition: { about, controls, variants } }: Source<Background | Effect>, effect = false): string {
   const [first] = Object.values(variants);
   const fields = Object.entries(controls).map(
     ([control, param]) => `  /** ${inComment(helpOf(param, first!.values[control] ?? param.default))} */
   ${control}?: ${typeOf(param)} | undefined;`,
   );
-  return `${HEAD}import type { ${importsOf(controls)} } from "../index.js";
+  return `${HEAD}import type { ${importsOf(controls, effect)} } from "../index.js";
 
 /** The values are those of the first variant. Another one brings its own. */
 export interface ${name}Controls {
@@ -169,14 +170,19 @@ ${fields.join("\n")}
 export type ${name}Variant = ${Object.keys(variants).map((variant) => JSON.stringify(variant)).join(" | ")};
 
 /** ${inComment(about)} */
-declare const piece: Piece<${name}Controls, ${name}Variant>;
-export default piece;
+${effect ? `export default function ${name}(options?: ${name}Controls & {
+  /** One of its ready-made looks. Without it, the first one. */
+  variant?: ${name}Variant;
+  /** How much of the effect to show, from 0 to 1. Without it, 1. */
+  mix?: number;
+}): Effect;` : `declare const piece: Piece<${name}Controls, ${name}Variant>;
+export default piece;`}
 `;
 }
 
-const importsOf = (controls: Background["controls"]) => {
+const importsOf = (controls: Background["controls"], effect: boolean) => {
   const kinds = Object.values(controls).map(({ kind }) => kind);
-  return ["Piece", ...(kinds.includes("point") ? ["Point"] : []), ...(kinds.includes("palette") ? ["Stop"] : [])].join(", ");
+  return [effect ? "Effect" : "Piece", ...(kinds.includes("point") ? ["Point"] : []), ...(kinds.includes("palette") ? ["Stop"] : [])].join(", ");
 };
 
 export const componentOf = ({ id, name }: Source) => `"use client";
@@ -215,5 +221,5 @@ export declare const ${name}: (props: ${name}Props) => ReactElement;
 }
 
 /** The module that \`virtual:pieces\` is for the element. */
-export const piecesModule = (sources: readonly Source[]) =>
-  `export default {${sources.map(({ id }) => `${JSON.stringify(id)}:()=>import("./pieces/${id}.js")`).join()}};`;
+export const piecesModule = (sources: readonly { id: string }[], folder = "pieces") =>
+  `export default {${sources.map(({ id }) => `${JSON.stringify(id)}:()=>import("./${folder}/${id}.js")`).join()}};`;

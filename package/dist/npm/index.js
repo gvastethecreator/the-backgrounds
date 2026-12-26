@@ -1,1 +1,1 @@
-import{mount as e}from"./lib/mount.js";import{mountPlan as t}from"./lib/plan.js";export{e as mount,t as mountPlan};
+import{mount as e}from"./lib/mount.js";import{mountPlan as t}from"./lib/plan.js";import{i as n}from"./lib/piece.js";export{e as mount,t as mountPlan,n as planOf};

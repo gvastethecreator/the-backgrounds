@@ -1,7 +1,9 @@
-import type { Background, Control, Tone, Values } from "../../engine/contract.js";
+import type { Background, Control, Effect as Definition, Tone, Value, Values } from "../../engine/contract.js";
 import type { Pass, Plan } from "../../engine/player/plan.js";
 /** What every background has, besides its own controls. */
 export interface Look<Variant extends string = string> {
+    /** In drawing order. Repeat an effect or replace the list while the background plays. */
+    effects?: readonly Effect[] | undefined;
     /** One of its ready-made looks. The controls go over it. Without it, the first one. */
     variant?: Variant | undefined;
     /** A whole number: each one is another composition. Without it, the one that suits the variant. */
@@ -10,6 +12,13 @@ export interface Look<Variant extends string = string> {
     brightness?: number | undefined;
     /** Seconds until it repeats: more is slower. */
     loop?: number | undefined;
+}
+/** One call to an imported effect. The compiler travels with the effects. */
+export interface Effect {
+    readonly name: string;
+    readonly options: Readonly<Record<string, unknown>>;
+    definition(): Definition;
+    compose(base: Plan, seed: number, effects: readonly Effect[]): Plan;
 }
 /** A background, as `the-backgrounds/<id>` gives it. */
 export interface Piece<Controls = object, Variant extends string = string> {
@@ -48,6 +57,10 @@ export interface CompiledPass extends Omit<Pass, "values" | "cell"> {
 export declare const LOOK: ["variant", "seed", "brightness", "loop"];
 /** A look with the controls of any piece. */
 export type AnyLook = Look & Readonly<Record<string, unknown>>;
+export declare function variantOf<T>({ label, variants }: {
+    label: string;
+    variants: Readonly<Record<string, T>>;
+}, name?: string): T;
 /** The very plan that `compile` gives for the same values. */
 export declare function planOf(piece: Piece, look?: AnyLook): Plan;
 /**
@@ -55,3 +68,4 @@ export declare function planOf(piece: Piece, look?: AnyLook): Plan;
  * one where the text goes dark. So what is written over it can be read. Never throws: a page draws it.
  */
 export declare function fallbackOf(piece: Piece, look?: AnyLook): string;
+export declare function overrides(controls: Piece["controls"], base: object, own: Readonly<Record<string, unknown>>): Record<string, Value>;

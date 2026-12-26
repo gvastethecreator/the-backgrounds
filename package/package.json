@@ -18,6 +18,7 @@
     "./element": "./element.js",
     "./element.js": "./element.js",
     "./react": "./react.js",
+    "./effects/*": "./effects/*.js",
     "./react/*": "./react/*.js",
     "./package.json": "./package.json",
     "./*": "./pieces/*.js"
