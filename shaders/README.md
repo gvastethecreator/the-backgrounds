@@ -179,7 +179,7 @@ Nothing from Shadertoy, and no code without a clear license. What comes from out
 
 ## Look and check
 
-The first time, `pnpm exec playwright-core install chromium`. `--video` needs `ffmpeg`.
+The first time, `pnpm exec playwright-core install --only-shell chromium`. `--video` needs `ffmpeg`.
 
 ```bash
 pnpm shot plasma                            # one picture

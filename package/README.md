@@ -1,17 +1,29 @@
 # the-backgrounds
 
-Install from GitHub with the full commit SHA. This is the only installation method available today.
-
-```bash
-pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
-```
-
 See the animated WebGL2 backgrounds and try their controls at <https://backgrounds.gvaste.dev>.
 Each background loops without a jump and weighs between 8 and 13 KB with its player, gzipped.
+
+## Install from GitHub
+
+Install from GitHub with a full commit SHA. You need access to the repository. The npm package is not available yet.
+
+```bash
+pnpm add "github:gvastethecreator/the-backgrounds#2cd458459c6d136edad7d54eec5b7d445781571b"
+```
+
+After the first release, you can also use npm, the CDN or shadcn.
+
+## Install from npm
+
+```bash
+npm install the-backgrounds
+```
 
 ## React
 
 ```tsx
+"use client";
+
 import { Plasma } from "the-backgrounds/react/plasma";
 
 export function Hero() {
@@ -88,6 +100,8 @@ import "the-backgrounds/element";
 Import one function per effect from `the-backgrounds/effects/<id>`. The list runs in order. Use any effect more than once. Each call takes its own controls, a `variant` (the first by default) and `mix` (0 to 1, default 1). Your editor lists the options and limits.
 
 ```tsx
+"use client";
+
 import { Plasma } from "the-backgrounds/react/plasma";
 import bloom from "the-backgrounds/effects/bloom";
 import grain from "the-backgrounds/effects/grain";
@@ -144,35 +158,25 @@ Without React, `mountPlan(element, plan, options)`, and `player.update(plan)` to
 - In Point Terrain the control `style` is `pieceStyle` in React and `piece-style` in the element, because both have a `style` already.
 - Your Image, which takes a photo or a video, is only on the site. A plan with it plays here.
 
-## Coming with the first release
+## HTML from the CDN
 
-The npm package, CDN script and shadcn registry will become available with the first release.
-
-### npm
-
-```bash
-npm install the-backgrounds
-```
-
-### HTML from the CDN
-
-This script will register the same HTML element on a page without a build step.
+This script registers the same HTML element on a page without a build step.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1/element.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1.0/element.js"></script>
 ```
 
-### shadcn
+## shadcn
 
 ```bash
-npx shadcn@latest add https://backgrounds.gvaste.dev/r/plasma.json
+npx shadcn@4.24.1 add https://backgrounds.gvaste.dev/r/plasma.json
 ```
 
-It will add a short file to your components, `plasma-background.tsx`, where your values go, and this package.
+It adds a short file to your components, `plasma-background.tsx`, where your values go, and this package.
 
 ## License
 
-[Its own](../LICENSE.md), which is not an open source license. You can use it in your sites, apps, games and client work, also paid ones. You cannot sell or share the backgrounds on their own, as a template, a UI kit or a pack.
+This package has a [source-available license](../LICENSE.md). Keep the license and third-party notices with copies. You can use it in your sites, apps, games and client work, also paid ones. You cannot sell or share the backgrounds on their own, as a template, a UI kit or a pack.
 
 Put this line in the documentation, the credits or the about screen of your project:
 

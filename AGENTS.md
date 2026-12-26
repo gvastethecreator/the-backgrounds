@@ -8,7 +8,7 @@ the-backgrounds: animated WebGL2 backgrounds and effects, the engine that compil
 |---|---|---|
 | Put a background in a project, with values that can change | [Use the package](#use-the-package) | [package/README.md](package/README.md) |
 | Add effects to it | Pass an ordered list of `effects` | [the same](package/README.md#with-effects) |
-| One file with nothing to install | Export it there, or [write the file from Node](#write-the-file-from-node) | [docs/player.md](docs/player.md) |
+| One file with nothing to install | Export it at <https://backgrounds.gvaste.dev>, or [write the file from Node](#write-the-file-from-node) | [docs/player.md](docs/player.md) |
 | Change the values of an effect while the page runs | Replace the list in props, `player.set` or the JSON attribute | [Examples](package/README.md#with-effects) |
 | Play, edit or export scenes in a program | Install it and use its entries | [README.md](README.md#in-a-program-of-your-own) |
 | Change a file that was already exported | Nothing from here is needed | [docs/player.md](docs/player.md#change-an-exported-file) |
@@ -42,27 +42,35 @@ The way of the data: **piece + values = scene → `compile` → plan → `mount`
 
 ## Use the package
 
-**It is not on npm yet.** Install it from GitHub, at the full hash of a commit:
+Install from GitHub with a full commit SHA. You need access to the repository. The npm package is not available yet.
 
 ```bash
-pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
+pnpm add "github:gvastethecreator/the-backgrounds#2cd458459c6d136edad7d54eec5b7d445781571b"
 ```
 
 ```tsx
+"use client";
+
 import { Plasma } from "the-backgrounds/react/plasma";
 import bloom from "the-backgrounds/effects/bloom";
 
-<section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
-  <Plasma variant="ember" reach={120} effects={[bloom({ strength: 0.4 })]} />
-</section>
+export default function Hero() {
+  return (
+    <section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
+      <Plasma variant="ember" reach={120} effects={[bloom({ strength: 0.4 })]} />
+    </section>
+  );
+}
 ```
 
-- The other ways, without React, as an HTML element, with shadcn and with effects, are in [package/README.md](package/README.md). The address of the CDN and the one of shadcn that it gives do not answer yet.
+- For JavaScript, HTML, shadcn and effects, see [package/README.md](package/README.md). The CDN and shadcn commands need the public release.
 - One background with its player is between 8 and 13 KB with gzip. `pnpm package` says each one.
 - The names and limits of the controls are in its types: `package/dist/npm/pieces/<id>.d.ts`, or `controls` in `shaders/backgrounds/<id>.ts`.
 - It has every background except those that take a photo or a video of the person. Each `the-backgrounds/effects/<id>` gives a function with typed controls, `variant` and `mix`. Only effects bring the compiler. The element loads the ones named in its JSON list.
 
 ## Make a plan
+
+The following examples need the GitHub distribution. For local development use the Node version in `.node-version` and run `pnpm install --frozen-lockfile` with pnpm 12.
 
 A `Scene` is one background and a list of effects, in order. Each has an `id`, any text that is unique in the scene. In `values`, whatever is missing takes its default; an unknown name throws. `variants.<name>.values` are ready-made looks. The composition that suits a variant is its `seed`: pass it too.
 
@@ -83,6 +91,7 @@ const planOf = (amount: number) =>
     effects: [{ id: "vignette", definition: vignette, values: { amount }, mix: 0.8 }],
   });
 
+const element = document.querySelector<HTMLElement>("#banner")!;
 const player = mount(element, planOf(0.4));
 await player.ready;
 await player.update(planOf(0.8));
@@ -161,7 +170,7 @@ A project does not carry the photo or the video of the person. The last argument
 
 Do not run `npm publish`.
 
-`bench/` needs, once, `pnpm exec playwright-core install chromium`. `--video` also needs `ffmpeg` in the path. It has only been tried on Windows, where it asks for Direct3D 11. Elsewhere the browser chooses, and it may draw without the graphics card. Its pictures go to `shots/` in the folder of the `BENCH_DIR` variable or, without it, in `the-backgrounds` among the temporary files of the system.
+`bench/` needs, once, `pnpm exec playwright-core install --only-shell chromium`. `--video` also needs `ffmpeg` in the path. It has only been tried on Windows, where it asks for Direct3D 11. Elsewhere the browser chooses, and it may draw without the graphics card. Its pictures go to `shots/` in the folder of the `BENCH_DIR` variable or, without it, in `the-backgrounds` among the temporary files of the system.
 
 ## Rules that the code does not tell you
 
@@ -179,7 +188,7 @@ Do not run `npm publish`.
 
 ## What the license asks
 
-[LICENSE.md](LICENSE.md) is what counts. It is not an open source license: do not describe it so.
+[LICENSE.md](LICENSE.md) is what counts. Describe it as source-available.
 
 - **Copied code** in a different project, also a commercial one, is allowed. Take `LICENSE.md` and the notices that apply of `THIRD_PARTY_NOTICES.md` along, and add this line to the documentation, the credits or the about screen of the project:
 

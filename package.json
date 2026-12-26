@@ -13,6 +13,7 @@
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "files": ["package/dist", "package/README.md", "docs", "shaders/README.md", "AGENTS.md", "THIRD_PARTY_NOTICES.md"],
+  "types": "./package/dist/npm/index.d.ts",
   "sideEffects": ["./package/dist/npm/element.js"],
   "exports": {
     ".": "./package/dist/npm/index.js",

@@ -1,14 +1,15 @@
 # The player and the exported files
 
-Everything that is exported as code carries the same player, `engine/player/`, and a **plan**: the shaders, their values and the order of the passes. It needs WebGL2 and no library, and asks the network for nothing except a photo or video that goes next to the page.
+Each standalone code export carries the same player, `engine/player/`, and a **plan**: the shaders, their values and the order of the passes. It needs WebGL2 and no library, and asks the network for nothing except a photo or video that goes next to the page.
 
 ## What can be exported
 
-At <https://backgrounds.gvaste.dev>, Easy has HTML, Image and Video. Switch to Advanced for the others and for all the options. From code, the functions of [`the-backgrounds/export` and `the-backgrounds/video`](../README.md#in-a-program-of-your-own) write the same files.
+At <https://backgrounds.gvaste.dev>, Easy has HTML, Component, Image and Video. Switch to Advanced for the others and for all the options. From code, the functions of [`the-backgrounds/export` and `the-backgrounds/video`](../README.md#in-a-program-of-your-own) write the same files.
 
 | Format | What you get | How to use it |
 |---|---|---|
 | HTML | One page that works alone | Put your page after `#background`, or your content inside the section |
+| Component | Editable React, JavaScript or HTML that imports the [package](../package/README.md) | Install the package and use a bundler. For photos and videos use HTML instead |
 | Script | A `.js` file and a line to paste | Whole page: paste it anywhere. One section: inside the element that it fills |
 | React | One `.tsx` with a component and its types. Nothing to install besides React | See [below](#the-react-component) |
 | GLSL only (in HTML) | The shaders, with what each pass reads, where it writes and its values | For an engine of your own. It plays nothing by itself |

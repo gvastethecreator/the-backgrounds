@@ -12,6 +12,7 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "GVASTE (https://github.com/gvastethecreator)",
   "type": "module",
+  "types": "./index.d.ts",
   "sideEffects": ["./element.js"],
   "exports": {
     ".": "./index.js",

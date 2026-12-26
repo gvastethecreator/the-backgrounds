@@ -141,10 +141,19 @@ const tsc = (config: string) => {
   if (status) throw new Error(stdout);
 };
 tsc(HERE);
-for (const file of readdirSync(`${OUT}/types`, { recursive: true, encoding: "utf8" })) {
-  if (!file.endsWith(".d.ts")) continue;
-  const path = `${OUT}/types/${file}`;
-  writeFileSync(path, readFileSync(path, "utf8").replace(/(from "\.[^"]*)\.tsx?"/g, '$1.js"'));
+// tsc also emits private implementation types. Keep the declarations reachable from public entries.
+const types = resolve(OUT, "types");
+const needed = new Set(["index", "react", "element", "component"].map((name) => resolve(types, "package/src", name + ".d.ts")));
+for (const path of needed) {
+  const declaration = readFileSync(path, "utf8").replace(/((?:from |import\()")(\.[^"]*)\.tsx?"/g, (_, start, id) => {
+    needed.add(resolve(dirname(path), id + ".d.ts"));
+    return start + id + '.js"';
+  });
+  writeFileSync(path, declaration);
+}
+for (const file of readdirSync(types, { recursive: true, encoding: "utf8" })) {
+  const path = resolve(types, file);
+  if (file.endsWith(".d.ts") && !needed.has(path)) rmSync(path);
 }
 for (const name of ["index", "react", "element"]) write(`${OUT}/${name}.d.ts`, `export * from "./types/package/src/${name}.js";\n`);
 
@@ -152,7 +161,9 @@ await writeModules(tsc);
 
 for (const [name, body] of Object.entries({
   "package.json": text("package/package.json"),
-  "README.md": text("package/README.md").replaceAll("](../", "]("),
+  "README.md": text("package/README.md")
+    .replace(/## Install from GitHub\n[\s\S]*?(?=## Install from npm\n)/, "")
+    .replaceAll("](../", "](https://github.com/gvastethecreator/the-backgrounds/blob/main/"),
   "LICENSE.md": text("LICENSE.md"),
   "THIRD_PARTY_NOTICES.md": noticesOf(text("THIRD_PARTY_NOTICES.md")),
 })) write(`${OUT}/${name}`, body);
