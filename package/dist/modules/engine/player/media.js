@@ -21,7 +21,7 @@ export function createMedia(gl) {
     const files = new Map();
     let names = {};
     let playing = false;
-    let program;
+    let program = null;
     const open = ({ src, seconds }) => {
         const file = {
             src,
@@ -31,18 +31,18 @@ export function createMedia(gl) {
             texture: gl.createTexture(),
             buffer: gl.createFramebuffer(),
         };
+        const ready = () => (file.ready = file.fresh = true);
         const fail = () => {
-            file.error = new Error(`The ${seconds ? "video" : "picture"} cannot be read: ${src.slice(0, 80)}`);
+            file.error = new Error(`${src.slice(0, 80)} cannot be read`);
             file.arrive?.();
         };
         if (seconds) {
-            const video = document.createElement("video");
-            file.video = video;
+            const video = file.video = document.createElement("video");
             video.crossOrigin = "anonymous";
+            video.onerror = fail;
             video.muted = video.loop = video.playsInline = true;
             video.preload = "auto";
-            video.onloadeddata = () => (file.ready = file.fresh = true);
-            video.onerror = fail;
+            video.onloadeddata = ready;
             // This, and not `seeked`, which a busy machine can say before there is a frame to read.
             const presented = (_, { mediaTime }) => {
                 file.fresh = true;
@@ -59,17 +59,11 @@ export function createMedia(gl) {
                 start(video);
         }
         else {
-            const image = new Image();
+            const image = file.picture = new Image();
             image.crossOrigin = "anonymous";
+            image.onload = ready;
+            image.onerror = fail;
             image.src = src;
-            image
-                .decode()
-                .then(() => createImageBitmap(image, { premultiplyAlpha: "none" }))
-                .then((picture) => {
-                file.picture = picture;
-                file.ready = file.fresh = true;
-            })
-                .catch(fail);
         }
         files.set(src, file);
         return file;
@@ -78,11 +72,7 @@ export function createMedia(gl) {
         gl.deleteTexture(file.raw);
         gl.deleteTexture(file.texture);
         gl.deleteFramebuffer(file.buffer);
-        close(file);
-    };
-    const close = (file) => {
         files.delete(file.src);
-        file.picture?.close();
         if (file.video) {
             // Wake a waiting draw before the decoder goes away. It must not ask for another frame.
             if (file.arrive) {
@@ -90,7 +80,6 @@ export function createMedia(gl) {
                 file.arrive();
             }
             file.video.onerror = null;
-            file.video.pause();
             // This is how a browser lets go of the decoder.
             file.video.removeAttribute("src");
             file.video.load();
@@ -103,10 +92,9 @@ export function createMedia(gl) {
         const height = picture?.height ?? video.videoHeight;
         gl.activeTexture(gl.TEXTURE0);
         if (file.width !== width || file.height !== height) {
-            gl.deleteTexture(file.texture);
-            file.texture = gl.createTexture();
+            // A video can change size. Allocate level zero again, then generate the rest after drawing.
             gl.bindTexture(gl.TEXTURE_2D, file.texture);
-            gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(width, height))) + 1, gl.SRGB8_ALPHA8, width, height);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
             attach(gl, file.texture, file.buffer, gl.LINEAR_MIPMAP_LINEAR);
             file.width = width;
             file.height = height;
@@ -123,7 +111,6 @@ export function createMedia(gl) {
         file.fresh = false;
         if (!picture)
             return;
-        picture.close();
         file.picture = undefined;
         gl.deleteTexture(file.raw);
     };
@@ -255,10 +242,10 @@ export function createMedia(gl) {
                 file.sure = true;
             }));
         },
-        /** The textures go with the canvas. */
+        /** Free the textures even when the context is shared. */
         dispose() {
-            for (const file of files.values())
-                close(file);
+            media.use({ loop: 0 });
+            gl.deleteProgram(program);
         },
     };
     return media;

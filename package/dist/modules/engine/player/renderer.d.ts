@@ -15,7 +15,17 @@ export interface Inputs {
  */
 export type Drawing = Generator<void | Promise<void>, void>;
 export type Renderer = ReturnType<typeof createRenderer>;
-export declare function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs): {
+/** One map per WebGL2 context, keyed by shader source. Its owner deletes unused programs. */
+export type Programs = Map<string, WebGLProgram>;
+/** Program state follows the WebGL object across renderers and dies with it. */
+interface Program extends WebGLProgram {
+    mark?: WebGLSync | null;
+    locations?: Record<string, WebGLUniformLocation | null>;
+}
+/** Whether a program can be used or deleted without waiting for the driver. */
+export declare function isLinked(gl: WebGL2RenderingContext, program: Program): boolean;
+/** With shared programs, draw into the lower left corner of a canvas sized by the caller. */
+export declare function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs, shared?: Programs): {
     /** Without `MEDIA` nobody asks for it. */
     media: Media;
     /** The card still prepares a program. To delete it now, or its context, would stop the whole page until it ends. */
@@ -26,8 +36,14 @@ export declare function createRenderer(gl: WebGL2RenderingContext, inputs: Input
     compile(next: Plan): boolean;
     /** Changes to a compiled plan and frees what it does not use. */
     use(next: Plan): void;
+    view?: ((name: string) => void) | undefined;
+    drop?: ((name: string) => void) | undefined;
     /** The picture at `time`, going forward from the last one. */
     draw(time: number): Drawing;
     /** The picture at `time`, whatever was drawn before. Simulations count from `origin`. */
     seek(time: number, origin?: number): Drawing;
+} & {
+    view(name: string): void;
+    drop(name: string): void;
 };
+export {};

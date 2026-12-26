@@ -25,10 +25,10 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2", { antialias: false, depth: false });
     if (!gl)
-        throw new Error("WebGL2 is not available.");
+        throw new Error("WebGL2 unavailable.");
     const inputs = { pointer: [0.5, 0.5, 0], scroll: 0 };
     let renderer = createRenderer(gl, inputs);
-    canvas.setAttribute("aria-hidden", "true");
+    canvas.ariaHidden = "true";
     canvas.style.cssText =
         "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s";
     element.prepend(canvas);
@@ -49,9 +49,11 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
     const follow = () => {
         if (!STEPS)
             return;
-        if (steps && guide?.currentTime == null)
-            guide = steps.getAnimations({ subtree: true }).find((each) => each instanceof CSSAnimation);
-        return guide?.currentTime == null ? undefined : guide.currentTime / 1000;
+        if (guide?.currentTime == null)
+            guide = steps?.getAnimations({ subtree: true }).find((each) => each instanceof CSSAnimation);
+        const at = guide?.currentTime;
+        if (at != null)
+            return at / 1000;
     };
     const held = () => STEPS && guide?.currentTime != null && guide.playState !== "running";
     const visible = () => near && !document.hidden;
@@ -260,13 +262,14 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         renderer.resize(clientWidth * density, clientHeight * density, density);
     };
     const button = pauseButton && document.createElement("button");
+    const icon = button?.appendChild(document.createElement("span"));
     /** Says what it does now. When nothing moves there is nothing to pause. */
     const label = () => {
         if (!button)
             return;
         button.hidden = reduced.matches;
-        button.setAttribute("aria-label", `${paused ? "Play" : "Pause"} the background`);
-        button.firstChild.style.clipPath = `polygon(${paused
+        button.ariaLabel = `${paused ? "Play" : "Pause"} the background`;
+        icon.style.clipPath = `polygon(${paused
             ? "15% 0,95% 50%,15% 100%"
             : "10% 0,38% 0,38% 100%,62% 100%,62% 0,90% 0,90% 100%,10% 100%"})`;
     };
@@ -279,9 +282,7 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
             time += renderer.media.drift(time, true);
     };
     if (button) {
-        const icon = document.createElement("span");
         icon.style.cssText = "display:block;width:12px;height:12px;margin:auto;background:#fff";
-        button.append(icon);
         button.type = "button";
         button.style.cssText = `position:${pauseButton === document.body ? "fixed" : "absolute"};right:12px;bottom:12px;z-index:1;width:36px;height:36px;padding:0;border:1px solid #fff6;border-radius:50%;background:#111a;cursor:pointer;forced-color-adjust:none`;
         button.onclick = () => turn(!paused);
@@ -325,12 +326,12 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
     reduced.addEventListener("change", calm, passive);
     canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
+        if (MEDIA)
+            renderer.media.dispose();
         loaded = false;
         drawing = wanted = undefined;
     }, { signal });
     canvas.addEventListener("webglcontextrestored", () => {
-        if (MEDIA)
-            renderer.media.dispose();
         renderer = createRenderer(gl, inputs);
         if (MEDIA)
             listen();

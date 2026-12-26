@@ -30,6 +30,7 @@
     "./media/video": "./package/dist/modules/engine/media/video.js",
     "./contrast": "./package/dist/modules/engine/contrast.js",
     "./project": "./package/dist/modules/project/index.js",
+    "./palettes": "./package/dist/modules/engine/palettes.js",
     "./catalog": "./package/dist/modules/shaders/catalog.js",
     "./vite": "./package/dist/modules/engine/export/player.js",
     "./r/*": "./package/dist/r/*",

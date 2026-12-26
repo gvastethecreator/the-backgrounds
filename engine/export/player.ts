@@ -14,6 +14,8 @@ export interface Players {
 export interface PlayersOptions {
   /** Whether they know the option `steps` of `mount`. Off, unless told otherwise: no page of `exportHtml` and the others uses it. */
   steps?: boolean;
+  /** Include createRenderer and isLinked for views on a shared WebGL2 canvas. */
+  shared?: boolean;
 }
 
 /** What WebGL calls these numbers. A script cannot make the names shorter, and there are so many that they weigh. */
@@ -36,22 +38,22 @@ export const numbers = (): Plugin => ({
   }),
 });
 
-export async function buildPlayers({ steps = false }: PlayersOptions = {}): Promise<Players> {
-  const [plain, media] = await Promise.all([buildPlayer(false, steps), buildPlayer(true, steps)]);
+export async function buildPlayers({ steps = false, shared = false }: PlayersOptions = {}): Promise<Players> {
+  const [plain, media] = await Promise.all([buildPlayer(false, steps, shared), buildPlayer(true, steps, shared)]);
   return { plain, media };
 }
 
 /** `player/mount.ts` as one small script that leaves `Player` behind. */
-async function buildPlayer(media: boolean, steps: boolean): Promise<string> {
+async function buildPlayer(media: boolean, steps: boolean, shared: boolean): Promise<string> {
   const result = await build({
     configFile: false,
     logLevel: "error",
     plugins: [numbers()],
-    define: { WITH_MEDIA: String(media), WITH_STEPS: String(steps) },
+    define: { WITH_MEDIA: String(media), WITH_STEPS: String(steps), WITH_SHARED: String(shared) },
     build: {
       write: false,
       target: "es2022",
-      lib: { entry: `${PLAYER}/mount${KIND}`, name: "Player", formats: ["iife"], fileName: "player" },
+      lib: { entry: `${PLAYER}/${shared ? "index" : "mount"}${KIND}`, name: "Player", formats: ["iife"], fileName: "player" },
       // Without a mark that says it is a module, which nobody reads and every export would carry.
       rolldownOptions: { output: { generatedCode: { symbols: false } } },
     },
@@ -70,7 +72,7 @@ export function playerSource(options?: PlayersOptions): Plugin {
     resolveId: (source) => (source === "virtual:player" ? id : undefined),
     async load(asked) {
       if (asked !== id) return;
-      for (const file of ["mount", "renderer", "media", "card"]) this.addWatchFile(`${PLAYER}/${file}${KIND}`);
+      for (const file of ["index", "mount", "renderer", "media", "card"]) this.addWatchFile(`${PLAYER}/${file}${KIND}`);
       return `export default ${JSON.stringify(await buildPlayers(options))};`;
     },
   };

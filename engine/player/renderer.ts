@@ -48,19 +48,45 @@ export type Drawing = Generator<void | Promise<void>, void>;
 
 export type Renderer = ReturnType<typeof createRenderer>;
 
-export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
+declare const WITH_SHARED: boolean;
+const SHARED = typeof WITH_SHARED === "undefined" || WITH_SHARED;
+
+/** One map per WebGL2 context, keyed by shader source. Its owner deletes unused programs. */
+export type Programs = Map<string, WebGLProgram>;
+/** Program state follows the WebGL object across renderers and dies with it. */
+interface Program extends WebGLProgram {
+  mark?: WebGLSync | null;
+  locations?: Record<string, WebGLUniformLocation | null>;
+}
+
+/** Whether a program can be used or deleted without waiting for the driver. */
+export function isLinked(gl: WebGL2RenderingContext, program: Program): boolean {
+  if (gl.isContextLost()) return true;
+  const { mark } = program;
+  if (mark === undefined) return gl.getProgramParameter(program, 0x91b1 /* COMPLETION_STATUS_KHR */);
+  if (mark) {
+    if (gl.getSyncParameter(mark, gl.SYNC_STATUS) !== gl.SIGNALED) return false;
+    gl.deleteSync(mark);
+    program.mark = null;
+  }
+  return true;
+}
+
+/** With shared programs, draw into the lower left corner of a canvas sized by the caller. */
+export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs, shared?: Programs) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
   if (
     !gl.getExtension("EXT_color_buffer_float") &&
     !gl.getExtension("EXT_color_buffer_half_float")
   ) {
-    throw new Error("16-bit images are not available.");
+    throw new Error("16-bit images unavailable.");
   }
 
   const canvas = gl.canvas;
   const media = MEDIA ? createMedia(gl) : undefined;
-  const programs = new Map<string, ReturnType<typeof build>>();
-  const images = new Map<string, Image>();
+  const programs: Programs = (SHARED && shared) || new Map();
+  let images = new Map<string, Image>();
+  const views = SHARED && new Map([["", images]]);
   let plan: Plan | undefined;
   let width = 1;
   let height = 1;
@@ -69,21 +95,14 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
   /** By image, all that decides what a pass drawn once shows, apart from the size. */
   const contents = new Map<string, string>();
 
-  /** Whether a program can be asked about, used or deleted without the page waiting for it. */
-  const isLinked = ({ program, mark }: ReturnType<typeof build>): boolean => {
-    if (gl.isContextLost()) return true;
-    if (parallel) return gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
-    return !mark || gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED;
-  };
-
   const build = (source: string) => {
-    const program = link(gl, source);
+    const program: Program = link(gl, source);
     // Without parallel compilation, put a mark behind the program in the queue.
-    const mark = parallel ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!parallel) program.mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     gl.flush();
-    const built = { program, mark, known: new Map<string, WebGLUniformLocation | null>() };
-    programs.set(source, built);
-    return built;
+    program.locations = Object.create(null);
+    programs.set(source, program);
+    return program;
   };
 
   const whole = (side: number) => Math.max(1, Math.round(side));
@@ -146,11 +165,10 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
   };
 
   const paint = (pass: Pass, time: number, image: Image | undefined) => {
-    const { program, known } = programs.get(plan!.shaders[pass.shader]!)!;
-    const locate = (name: string) => {
-      if (!known.has(name)) known.set(name, gl.getUniformLocation(program, name));
-      return known.get(name)!;
-    };
+    const program: Program = programs.get(plan!.shaders[pass.shader]!)!;
+    const known = program.locations!;
+    const locate = (name: string) =>
+      name in known ? known[name]! : (known[name] = gl.getUniformLocation(program, name));
     const set = (name: string, value: number | number[]) => {
       const list = [value].flat();
       // One to three numbers, or a `vec4[]`.
@@ -176,8 +194,10 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, image.textures[0]!.buffer);
     } else {
       // Resizing blanks the canvas, so it waits until there is a picture to put in it.
-      if (canvas.width !== width) canvas.width = width;
-      if (canvas.height !== height) canvas.height = height;
+      if (!(SHARED && shared)) {
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+      }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
     gl.viewport(0, 0, ...size);
@@ -231,12 +251,12 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
   /** How many passes there are up to the last memory that follows the picture. */
   const remembering = () => plan!.passes.findLastIndex((pass) => pass.memory === "frame") + 1;
 
-  return {
+  const renderer = {
     /** Without `MEDIA` nobody asks for it. */
     media: media as Media,
 
     /** The card still prepares a program. To delete it now, or its context, would stop the whole page until it ends. */
-    preparing: () => [...programs.values()].some((program) => !isLinked(program)),
+    preparing: () => [...programs.values()].some((program) => !isLinked(gl, program)),
 
     /** In texels, that need not be whole. */
     resize(w: number, h: number, texels: number) {
@@ -250,8 +270,8 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
       const wanted = next.shaders.map((source) => programs.get(source) ?? build(source));
       // Also when it waits for the shaders, so that both go at once.
       const loaded = !MEDIA || media!.load(next);
-      if (gl.isContextLost() || !wanted.every(isLinked)) return false;
-      for (const { program } of wanted) {
+      if (gl.isContextLost() || !wanted.every((program) => isLinked(gl, program))) return false;
+      for (const program of wanted) {
         if (gl.getProgramParameter(program, gl.LINK_STATUS)) continue;
         const logs = gl.getAttachedShaders(program)!.map((shader) => gl.getShaderInfoLog(shader));
         throw new Error([...logs, gl.getProgramInfoLog(program)].filter(Boolean).join("\n"));
@@ -271,16 +291,33 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
         );
         contents.set(output!, JSON.stringify([next.shaders[shader], values, before]));
       }
-      for (const [source, { program }] of programs) {
-        if (next.shaders.includes(source)) continue;
-        gl.deleteProgram(program);
-        programs.delete(source);
+      if (!(SHARED && shared)) {
+        for (const [source, program] of programs) {
+          if (next.shaders.includes(source)) continue;
+          gl.deleteProgram(program);
+          programs.delete(source);
+        }
       }
-      for (const [name, image] of images) {
-        if (next.passes.some((pass) => pass.output === name)) continue;
-        free(image);
-        images.delete(name);
+      for (const view of views ? views.values() : [images]) {
+        for (const [name, image] of view) {
+          if (next.passes.some((pass) => pass.output === name)) continue;
+          free(image);
+          view.delete(name);
+        }
       }
+    },
+
+    ...views && {
+      /** Select a view before resize and before resuming any suspended drawing. */
+      view(name: string) {
+        images = views.get(name) ?? new Map();
+        views.set(name, images);
+      },
+      /** Free a view after selecting another one. */
+      drop(name: string) {
+        for (const image of views.get(name)?.values() ?? []) free(image);
+        views.delete(name);
+      },
     },
 
     /** The picture at `time`, going forward from the last one. */
@@ -311,5 +348,10 @@ export function createRenderer(gl: WebGL2RenderingContext, inputs: Inputs) {
       }
       yield* run(time, passes.length);
     },
+  };
+  // Only the private build of mount omits the two view methods.
+  return renderer as typeof renderer & {
+    view(name: string): void;
+    drop(name: string): void;
   };
 }

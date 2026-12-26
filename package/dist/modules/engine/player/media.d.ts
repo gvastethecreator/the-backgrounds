@@ -8,7 +8,7 @@ export declare function createMedia(gl: WebGL2RenderingContext): {
     /** Starts reading the files of `next`. Call until it says true. Throws if one cannot be read. */
     load({ media }: Plan): boolean;
     /** Changes to a loaded plan and frees what it does not use. */
-    use({ media, loop }: Plan): void;
+    use({ media, loop }: Pick<Plan, "media" | "loop">): void;
     /** The texture of an image of the plan. */
     texture: (name: string) => WebGLTexture;
     /** Takes the new frames. */
@@ -25,6 +25,6 @@ export declare function createMedia(gl: WebGL2RenderingContext): {
     aim(time: number, again?: boolean): void;
     /** The same, to wait for. */
     reach(time: number): Promise<void>;
-    /** The textures go with the canvas. */
+    /** Free the textures even when the context is shared. */
     dispose(): void;
 };

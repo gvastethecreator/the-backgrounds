@@ -86,11 +86,11 @@ export function mount(
 ): Player {
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl2", { antialias: false, depth: false });
-  if (!gl) throw new Error("WebGL2 is not available.");
+  if (!gl) throw new Error("WebGL2 unavailable.");
   const inputs: Inputs = { pointer: [0.5, 0.5, 0], scroll: 0 };
   let renderer: Renderer = createRenderer(gl, inputs);
 
-  canvas.setAttribute("aria-hidden", "true");
+  canvas.ariaHidden = "true";
   canvas.style.cssText =
     "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .4s";
   element.prepend(canvas);
@@ -112,9 +112,10 @@ export function mount(
   let guide: Animation | undefined;
   const follow = () => {
     if (!STEPS) return;
-    if (steps && guide?.currentTime == null)
-      guide = steps.getAnimations({ subtree: true }).find((each) => each instanceof CSSAnimation);
-    return guide?.currentTime == null ? undefined : (guide.currentTime as number) / 1000;
+    if (guide?.currentTime == null)
+      guide = steps?.getAnimations({ subtree: true }).find((each) => each instanceof CSSAnimation);
+    const at = guide?.currentTime;
+    if (at != null) return (at as number) / 1000;
   };
   const held = () => STEPS && guide?.currentTime != null && guide.playState !== "running";
 
@@ -308,12 +309,13 @@ export function mount(
   };
 
   const button = pauseButton && document.createElement("button");
+  const icon = button?.appendChild(document.createElement("span"));
   /** Says what it does now. When nothing moves there is nothing to pause. */
   const label = () => {
     if (!button) return;
     button.hidden = reduced.matches;
-    button.setAttribute("aria-label", `${paused ? "Play" : "Pause"} the background`);
-    (button.firstChild as HTMLElement).style.clipPath = `polygon(${
+    button.ariaLabel = `${paused ? "Play" : "Pause"} the background`;
+    icon!.style.clipPath = `polygon(${
       paused
         ? "15% 0,95% 50%,15% 100%"
         : "10% 0,38% 0,38% 100%,62% 100%,62% 0,90% 0,90% 100%,10% 100%"
@@ -327,9 +329,7 @@ export function mount(
     if (MEDIA && stop) time += renderer.media.drift(time, true);
   };
   if (button) {
-    const icon = document.createElement("span");
-    icon.style.cssText = "display:block;width:12px;height:12px;margin:auto;background:#fff";
-    button.append(icon);
+    icon!.style.cssText = "display:block;width:12px;height:12px;margin:auto;background:#fff";
     button.type = "button";
     button.style.cssText = `position:${
       pauseButton === document.body ? "fixed" : "absolute"
@@ -380,6 +380,7 @@ export function mount(
     "webglcontextlost",
     (event) => {
       event.preventDefault();
+      if (MEDIA) renderer.media.dispose();
       loaded = false;
       drawing = wanted = undefined;
     },
@@ -388,7 +389,6 @@ export function mount(
   canvas.addEventListener(
     "webglcontextrestored",
     () => {
-      if (MEDIA) renderer.media.dispose();
       renderer = createRenderer(gl, inputs);
       if (MEDIA) listen();
       measure();

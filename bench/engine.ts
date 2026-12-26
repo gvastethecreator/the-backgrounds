@@ -12,6 +12,9 @@ import { defineEffect, type Effect, type Value } from "../engine/contract.ts";
 import { exportHtml, playerOf } from "../engine/export/html.ts";
 import { buildPlayers, NUMBERS } from "../engine/export/player.ts";
 import type { Player } from "../engine/player/mount.ts";
+import aurora from "../shaders/backgrounds/aurora.ts";
+import bands from "../shaders/backgrounds/color-bands.ts";
+import plasma from "../shaders/backgrounds/plasma.ts";
 import bloom from "../shaders/effects/bloom.ts";
 import lens from "../shaders/effects/lens.ts";
 import warp from "../shaders/effects/liquid-warp.ts";
@@ -58,7 +61,7 @@ const wave = defineEffect({
   glsl: `vec4 $effect(vec4 color, vec2 uv) { color.r += .1 * texture($wave, uv).r; return color; }`,
 });
 
-const backgrounds = { lights, steady, lamp, reaction, stone };
+const backgrounds = { lights, steady, lamp, reaction, stone, aurora, bands, plasma };
 const effects = { bloom, trails, vignette, warp, lens, pixelate, wave };
 
 /** An effect as the tests write it: its name, its values and, when needed, its id and mix. */
@@ -102,7 +105,10 @@ const close = (name: string, gap: Gap, extra = ""): Row => ({
   detail: said(gap) + extra,
 });
 
-const [players, stepped, code] = await Promise.all([buildPlayers(), buildPlayers({ steps: true }), bundlePage()]);
+const [players, stepped, shared, both, code] = await Promise.all([
+  buildPlayers(), buildPlayers({ steps: true }), buildPlayers({ shared: true }),
+  buildPlayers({ steps: true, shared: true }), bundlePage(),
+]);
 
 const rate = (title: string, plan: ReturnType<typeof planOf>, end: number): Test => async (page) =>
   Object.entries(await run(page, "rates", plan, end)).map(([other, gap]) =>
@@ -373,6 +379,25 @@ const tests: Record<string, Test> = {
     }];
   },
 
+  shared: async (page) => {
+    const plans = [
+      planOf("lights", FULL), planOf("lamp"), planOf("steady"), planOf("stone"),
+      planOf("reaction"), planOf("plasma", [["wave"]]), planOf("aurora", [["lens"]]), planOf("bands", [["pixelate"]]),
+    ];
+    const rows = [];
+    for (const count of [2, 8]) {
+      for (const same of [true, false]) {
+        const selected = plans.slice(0, same ? 1 : count);
+        const script = count === 2 ? undefined : same ? both.plain : both.media;
+        const worst = await run(page, "sharedViews", selected, count, script);
+        rows.push({
+          name: `${count} views of ${same ? "one plan" : "different plans"} share programs, drop one and recover`,
+          pass: worst === 0, detail: `largest channel difference ${worst}`,
+        });
+      }
+    }
+    return rows;
+  },
   steps: async (page) => {
     const seen = await run(page, "guided", planOf("lights", [["bloom"], ["vignette"]]));
     const near = [seen.late, seen.ahead, seen.back].every((gap) => gap < 0.1);
@@ -403,7 +428,9 @@ const tests: Record<string, Test> = {
 
   leaves: async (page) => {
     const rows: Row[] = [];
-    for (const [who, script] of [["one", undefined], ["and one of an export", players.plain]] as const) {
+    for (const [who, script] of [
+      ["one", undefined], ["and one of an export", players.plain], ["and one with shared programs", both.media],
+    ] as const) {
       const seen = await run(page, "leaves", planOf("lights", FULL), script);
       rows.push({
         name: `${who} that goes away while its programs are prepared waits for them`,
@@ -488,7 +515,11 @@ await withGpu(async () => {
         ["the player weighs", players.plain],
         ["and with what reads files,", players.media],
         ["with `steps`,", stepped.plain],
-        ["and with both,", stepped.media],
+        ["with steps and files,", stepped.media],
+        ["with shared programs,", shared.plain],
+        ["with shared programs and files,", shared.media],
+        ["with steps and shared programs,", both.plain],
+        ["with steps, shared programs and files,", both.media],
       ] as const) {
         const size = gzipped(player);
         report({ name: `${title} 6 KB at most`, pass: size <= 6144, detail: `${kb(size)} with gzip` });

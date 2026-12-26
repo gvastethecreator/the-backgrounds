@@ -21,21 +21,21 @@ export const numbers = () => ({
         map: null,
     }),
 });
-export async function buildPlayers({ steps = false } = {}) {
-    const [plain, media] = await Promise.all([buildPlayer(false, steps), buildPlayer(true, steps)]);
+export async function buildPlayers({ steps = false, shared = false } = {}) {
+    const [plain, media] = await Promise.all([buildPlayer(false, steps, shared), buildPlayer(true, steps, shared)]);
     return { plain, media };
 }
 /** `player/mount.ts` as one small script that leaves `Player` behind. */
-async function buildPlayer(media, steps) {
+async function buildPlayer(media, steps, shared) {
     const result = await build({
         configFile: false,
         logLevel: "error",
         plugins: [numbers()],
-        define: { WITH_MEDIA: String(media), WITH_STEPS: String(steps) },
+        define: { WITH_MEDIA: String(media), WITH_STEPS: String(steps), WITH_SHARED: String(shared) },
         build: {
             write: false,
             target: "es2022",
-            lib: { entry: `${PLAYER}/mount${KIND}`, name: "Player", formats: ["iife"], fileName: "player" },
+            lib: { entry: `${PLAYER}/${shared ? "index" : "mount"}${KIND}`, name: "Player", formats: ["iife"], fileName: "player" },
             // Without a mark that says it is a module, which nobody reads and every export would carry.
             rolldownOptions: { output: { generatedCode: { symbols: false } } },
         },
@@ -54,7 +54,7 @@ export function playerSource(options) {
         async load(asked) {
             if (asked !== id)
                 return;
-            for (const file of ["mount", "renderer", "media", "card"])
+            for (const file of ["index", "mount", "renderer", "media", "card"])
                 this.addWatchFile(`${PLAYER}/${file}${KIND}`);
             return `export default ${JSON.stringify(await buildPlayers(options))};`;
         },

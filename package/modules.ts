@@ -35,8 +35,11 @@ export async function writeModules(compile: (config: string) => void): Promise<v
   const address = pathToFileURL(`${OUT}/engine/export/player.js`).href;
   const installed = (await import(address)) as { buildPlayers: typeof buildPlayers };
   for (const steps of [false, true]) {
-    if (!isDeepStrictEqual(await installed.buildPlayers({ steps }), await buildPlayers({ steps }))) {
-      throw new Error("The modules do not give the same player as the source.");
+    for (const shared of [false, true]) {
+      const options = { steps, shared };
+      if (!isDeepStrictEqual(await installed.buildPlayers(options), await buildPlayers(options))) {
+        throw new Error("The modules do not give the same player as the source.");
+      }
     }
   }
 }

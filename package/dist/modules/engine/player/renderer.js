@@ -5,16 +5,34 @@ const MEDIA = typeof WITH_MEDIA === "undefined" || WITH_MEDIA;
 const FRAME = 1 / 60;
 const SOONEST = 0.6 * FRAME;
 const LATEST = 1.3 * FRAME;
-export function createRenderer(gl, inputs) {
+const SHARED = typeof WITH_SHARED === "undefined" || WITH_SHARED;
+/** Whether a program can be used or deleted without waiting for the driver. */
+export function isLinked(gl, program) {
+    if (gl.isContextLost())
+        return true;
+    const { mark } = program;
+    if (mark === undefined)
+        return gl.getProgramParameter(program, 0x91b1 /* COMPLETION_STATUS_KHR */);
+    if (mark) {
+        if (gl.getSyncParameter(mark, gl.SYNC_STATUS) !== gl.SIGNALED)
+            return false;
+        gl.deleteSync(mark);
+        program.mark = null;
+    }
+    return true;
+}
+/** With shared programs, draw into the lower left corner of a canvas sized by the caller. */
+export function createRenderer(gl, inputs, shared) {
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
     if (!gl.getExtension("EXT_color_buffer_float") &&
         !gl.getExtension("EXT_color_buffer_half_float")) {
-        throw new Error("16-bit images are not available.");
+        throw new Error("16-bit images unavailable.");
     }
     const canvas = gl.canvas;
     const media = MEDIA ? createMedia(gl) : undefined;
-    const programs = new Map();
-    const images = new Map();
+    const programs = (SHARED && shared) || new Map();
+    let images = new Map();
+    const views = SHARED && new Map([["", images]]);
     let plan;
     let width = 1;
     let height = 1;
@@ -22,22 +40,15 @@ export function createRenderer(gl, inputs) {
     let density = 1;
     /** By image, all that decides what a pass drawn once shows, apart from the size. */
     const contents = new Map();
-    /** Whether a program can be asked about, used or deleted without the page waiting for it. */
-    const isLinked = ({ program, mark }) => {
-        if (gl.isContextLost())
-            return true;
-        if (parallel)
-            return gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
-        return !mark || gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED;
-    };
     const build = (source) => {
         const program = link(gl, source);
         // Without parallel compilation, put a mark behind the program in the queue.
-        const mark = parallel ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        if (!parallel)
+            program.mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
         gl.flush();
-        const built = { program, mark, known: new Map() };
-        programs.set(source, built);
-        return built;
+        program.locations = Object.create(null);
+        programs.set(source, program);
+        return program;
     };
     const whole = (side) => Math.max(1, Math.round(side));
     const sizeOf = ({ size, cell }) => {
@@ -93,12 +104,9 @@ export function createRenderer(gl, inputs) {
         }
     };
     const paint = (pass, time, image) => {
-        const { program, known } = programs.get(plan.shaders[pass.shader]);
-        const locate = (name) => {
-            if (!known.has(name))
-                known.set(name, gl.getUniformLocation(program, name));
-            return known.get(name);
-        };
+        const program = programs.get(plan.shaders[pass.shader]);
+        const known = program.locations;
+        const locate = (name) => name in known ? known[name] : (known[name] = gl.getUniformLocation(program, name));
         const set = (name, value) => {
             const list = [value].flat();
             // One to three numbers, or a `vec4[]`.
@@ -125,10 +133,12 @@ export function createRenderer(gl, inputs) {
         }
         else {
             // Resizing blanks the canvas, so it waits until there is a picture to put in it.
-            if (canvas.width !== width)
-                canvas.width = width;
-            if (canvas.height !== height)
-                canvas.height = height;
+            if (!(SHARED && shared)) {
+                if (canvas.width !== width)
+                    canvas.width = width;
+                if (canvas.height !== height)
+                    canvas.height = height;
+            }
             gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         }
         gl.viewport(0, 0, ...size);
@@ -186,11 +196,11 @@ export function createRenderer(gl, inputs) {
     }
     /** How many passes there are up to the last memory that follows the picture. */
     const remembering = () => plan.passes.findLastIndex((pass) => pass.memory === "frame") + 1;
-    return {
+    const renderer = {
         /** Without `MEDIA` nobody asks for it. */
         media: media,
         /** The card still prepares a program. To delete it now, or its context, would stop the whole page until it ends. */
-        preparing: () => [...programs.values()].some((program) => !isLinked(program)),
+        preparing: () => [...programs.values()].some((program) => !isLinked(gl, program)),
         /** In texels, that need not be whole. */
         resize(w, h, texels) {
             width = whole(w);
@@ -202,9 +212,9 @@ export function createRenderer(gl, inputs) {
             const wanted = next.shaders.map((source) => programs.get(source) ?? build(source));
             // Also when it waits for the shaders, so that both go at once.
             const loaded = !MEDIA || media.load(next);
-            if (gl.isContextLost() || !wanted.every(isLinked))
+            if (gl.isContextLost() || !wanted.every((program) => isLinked(gl, program)))
                 return false;
-            for (const { program } of wanted) {
+            for (const program of wanted) {
                 if (gl.getProgramParameter(program, gl.LINK_STATUS))
                     continue;
                 const logs = gl.getAttachedShaders(program).map((shader) => gl.getShaderInfoLog(shader));
@@ -224,18 +234,35 @@ export function createRenderer(gl, inputs) {
                 const before = Object.values(reads).map((name) => (MEDIA && next.media?.[name]?.src) || contents.get(name));
                 contents.set(output, JSON.stringify([next.shaders[shader], values, before]));
             }
-            for (const [source, { program }] of programs) {
-                if (next.shaders.includes(source))
-                    continue;
-                gl.deleteProgram(program);
-                programs.delete(source);
+            if (!(SHARED && shared)) {
+                for (const [source, program] of programs) {
+                    if (next.shaders.includes(source))
+                        continue;
+                    gl.deleteProgram(program);
+                    programs.delete(source);
+                }
             }
-            for (const [name, image] of images) {
-                if (next.passes.some((pass) => pass.output === name))
-                    continue;
-                free(image);
-                images.delete(name);
+            for (const view of views ? views.values() : [images]) {
+                for (const [name, image] of view) {
+                    if (next.passes.some((pass) => pass.output === name))
+                        continue;
+                    free(image);
+                    view.delete(name);
+                }
             }
+        },
+        ...views && {
+            /** Select a view before resize and before resuming any suspended drawing. */
+            view(name) {
+                images = views.get(name) ?? new Map();
+                views.set(name, images);
+            },
+            /** Free a view after selecting another one. */
+            drop(name) {
+                for (const image of views.get(name)?.values() ?? [])
+                    free(image);
+                views.delete(name);
+            },
         },
         /** The picture at `time`, going forward from the last one. */
         *draw(time) {
@@ -267,4 +294,6 @@ export function createRenderer(gl, inputs) {
             yield* run(time, passes.length);
         },
     };
+    // Only the private build of mount omits the two view methods.
+    return renderer;
 }

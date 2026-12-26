@@ -3,7 +3,7 @@ import players from "virtual:player";
 import { fallbackOf } from "../engine/export/fallback.ts";
 import type { Plan } from "../engine/player/plan.ts";
 import { mount, type Player, type PlayerOptions } from "../engine/player/mount.ts";
-import type { Inputs } from "../engine/player/renderer.ts";
+import { createRenderer, isLinked, type Inputs, type Programs } from "../engine/player/renderer.ts";
 import { media } from "./page-media.ts";
 
 type Size = readonly [width: number, height: number];
@@ -403,6 +403,83 @@ async function mounts(plan: Plan, count: number) {
   return { lost, left, keeperLost, alive };
 }
 
+/** Read each view before the next overwrites the lower left corner of the shared canvas. */
+async function sharedViews(plans: Plan[], count: number, script?: string) {
+  const api: { createRenderer: typeof createRenderer; isLinked: typeof isLinked } =
+    script ? new Function(`${script};return Player`)() : { createRenderer, isLinked };
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl2", { antialias: false, depth: false })!;
+  const programs: Programs = new Map();
+  const inputs: Inputs = { pointer: [0.5, 0.5, 0], scroll: 0 };
+  const open = () => api.createRenderer(gl, inputs, programs);
+  const scenes = plans.map((plan) => ({ plan, renderer: open() }));
+  const views = await Promise.all(Array.from({ length: count }, async (_, i) => {
+    const scene = scenes[i % scenes.length]!;
+    const size: Size = [96 + i * 8, 64 + i * 4];
+    const player = await still(scene.plan, size);
+    return { scene, player, size, name: String(i) };
+  }));
+  let worst = 0;
+  const prepare = async () => {
+    for (const { plan, renderer } of scenes) {
+      while (!renderer.compile(plan)) await frames(1);
+      renderer.use(plan);
+    }
+    if (programs.size !== new Set(plans.flatMap((plan) => plan.shaders)).size) throw Error("Programs missing");
+  };
+  const compareViews = (time: number, reset = false) => {
+    for (const { scene: { renderer }, player, size: [width, height], name } of views) {
+      renderer.view(name);
+      renderer.resize(width, height, 1);
+      const action = reset ? "seek" : "draw";
+      for (const _ of renderer[action](time)) { /* finish this frame */ }
+      const data = new Uint8Array(width * height * 4);
+      gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, data);
+      if (canvas.width !== 300 || canvas.height !== 150 || gl.getError()) throw Error("Shared canvas changed");
+      player[action](time);
+      worst = Math.max(worst, compare(data, pixels(player)).max);
+    }
+  };
+  await prepare();
+  compareViews(0, true);
+  compareViews(1 / 60);
+  const gone = views.shift()!;
+  gone.scene.renderer.view("");
+  gone.scene.renderer.drop(gone.name);
+  gone.player.close();
+  compareViews(2 / 60);
+  const extension = gl.getExtension("WEBGL_lose_context")!;
+  canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
+  extension.loseContext();
+  await wait(100);
+  if (!gl.isContextLost()) throw Error("Context still available");
+  const restored = new Promise((done) => canvas.addEventListener("webglcontextrestored", done, { once: true }));
+  extension.restoreContext();
+  await restored;
+  programs.clear();
+  for (const scene of scenes) scene.renderer = open();
+  await prepare();
+  compareViews(0.1, true);
+  for (const { player } of views) player.close();
+  if (![...programs.values()].every((program) => api.isLinked(gl, program))) throw Error("Still compiling");
+  // Abandon a new view before its compile completes. Its programs must stay with the owner until linked.
+  const last = open();
+  const plan = plans[0]!;
+  const before = programs.size;
+  const query = gl.getProgramParameter;
+  gl.getProgramParameter = (program, name) => name === 0x91b1 ? false : query.call(gl, program, name);
+  last.view("pending");
+  last.compile({ ...plan, shaders: plan.shaders.map((source) => source + "\n ") });
+  last.view("");
+  last.drop("pending");
+  if (programs.size <= before || !last.preparing()) throw Error("Lost pending program");
+  gl.getProgramParameter = query;
+  while (last.preparing()) await frames(1);
+  for (const program of programs.values()) gl.deleteProgram(program);
+  gl.getExtension("WEBGL_lose_context")!.loseContext();
+  return worst;
+}
+
 async function recovery(plan: Plan) {
   const player = await still(plan);
   player.seek(2.5);
@@ -687,7 +764,7 @@ async function video(plan: Plan, size: Size, fps: number) {
 const bench = {
   adapts, button, once, scaled, fallback: fallbackOf,
   players: () => players,
-  rates, same, lap, halo, change, idle, reduced, mounts, recovery, replaced, follows, guided, leaves, misnamed, against,
+  rates, same, lap, halo, change, idle, reduced, mounts, sharedViews, recovery, replaced, follows, guided, leaves, misnamed, against,
   judge, picture, sheet, video,
   ...media,
 };

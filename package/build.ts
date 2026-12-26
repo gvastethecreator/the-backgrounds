@@ -69,7 +69,7 @@ const player = (name: string, media: boolean) =>
   build({
     ...shared,
     plugins: [numbers()],
-    define: { WITH_MEDIA: String(media), WITH_STEPS: "true" },
+    define: { WITH_MEDIA: String(media), WITH_STEPS: "true", WITH_SHARED: "false" },
     build: {
       outDir: OUT,
       emptyOutDir: false,
