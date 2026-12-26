@@ -3,16 +3,6 @@
 See the animated WebGL2 backgrounds and try their controls at <https://backgrounds.gvaste.dev>.
 Each background loops without a jump and weighs between 8 and 13 KB with its player, gzipped.
 
-## Install from GitHub
-
-Install from GitHub with a full commit SHA. You need access to the repository. The npm package is not available yet.
-
-```bash
-pnpm add "github:gvastethecreator/the-backgrounds#2cd458459c6d136edad7d54eec5b7d445781571b"
-```
-
-After the first release, you can also use npm, the CDN or shadcn.
-
 ## Install from npm
 
 ```bash

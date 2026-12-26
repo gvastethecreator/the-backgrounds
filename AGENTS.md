@@ -42,10 +42,8 @@ The way of the data: **piece + values = scene → `compile` → plan → `mount`
 
 ## Use the package
 
-Install from GitHub with a full commit SHA. You need access to the repository. The npm package is not available yet.
-
 ```bash
-pnpm add "github:gvastethecreator/the-backgrounds#2cd458459c6d136edad7d54eec5b7d445781571b"
+npm install the-backgrounds
 ```
 
 ```tsx
@@ -63,14 +61,14 @@ export default function Hero() {
 }
 ```
 
-- For JavaScript, HTML, shadcn and effects, see [package/README.md](package/README.md). The CDN and shadcn commands need the public release.
+- For JavaScript, HTML, shadcn and effects, see [package/README.md](package/README.md).
 - One background with its player is between 8 and 13 KB with gzip. `pnpm package` says each one.
 - The names and limits of the controls are in its types: `package/dist/npm/pieces/<id>.d.ts`, or `controls` in `shaders/backgrounds/<id>.ts`.
 - It has every background except those that take a photo or a video of the person. Each `the-backgrounds/effects/<id>` gives a function with typed controls, `variant` and `mix`. Only effects bring the compiler. The element loads the ones named in its JSON list.
 
 ## Make a plan
 
-The following examples need the GitHub distribution. For local development use the Node version in `.node-version` and run `pnpm install --frozen-lockfile` with pnpm 12.
+The following examples need the [GitHub distribution](README.md#in-a-program-of-your-own). For local development use the Node version in `.node-version` and run `pnpm install --frozen-lockfile` with pnpm 12.
 
 A `Scene` is one background and a list of effects, in order. Each has an `id`, any text that is unique in the scene. In `values`, whatever is missing takes its default; an unknown name throws. `variants.<name>.values` are ready-made looks. The composition that suits a variant is its `seed`: pass it too.
 

@@ -8,10 +8,8 @@ Animated backgrounds for web pages, and effects to put over them. They are drawn
 
 ## In your project
 
-Install from GitHub with a full commit SHA. You need access to the repository. The npm package is not available yet.
-
 ```bash
-pnpm add "github:gvastethecreator/the-backgrounds#2cd458459c6d136edad7d54eec5b7d445781571b"
+npm install the-backgrounds
 ```
 
 ```tsx
@@ -35,6 +33,10 @@ One component for each background, with its controls as props, between 8 and 13 
 ## In a program of your own
 
 Install from GitHub for the compiler, player and project files. Only the GitHub distribution includes the entries below.
+
+```bash
+pnpm add "github:gvastethecreator/the-backgrounds#e0ef61e116ceefc0d0d7b9957695928ce76d901a"
+```
 
 **To play plans, use `the-backgrounds/player`.** A plan is plain data: the shaders, their values and the order to draw them. This entry is stable: its names and what they do stay.
 
