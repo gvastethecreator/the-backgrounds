@@ -43,7 +43,7 @@ It puts a canvas as the first child of `element`, which must be positioned, and 
 | `maxPixels` | `2304000` | The most that the canvas has |
 | `adapt` | `true` | Draws less if the device cannot keep up |
 | `pauseButton` | none | The element that gets a pause button in its corner. With `document.body`, that of the window |
-| `steps` | none | An element with CSS animations inside, that all last the same. The picture goes with them: it shows their moment, also if it was ready later or they jump, and stands still when they end. With no animation in there, it goes on alone |
+| `steps` | none | An element with CSS animations inside, that all last the same. The picture goes with them: it shows their moment, also if it was ready later or they jump, and stands still when they end. With no animation in there, it goes on alone. The package has it, and the exported files do not: [to have it in yours](../README.md#in-a-program-of-your-own) |
 
 | Player | |
 |---|---|

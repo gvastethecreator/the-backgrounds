@@ -15,7 +15,8 @@ export interface PlayerOptions {
     pauseButton?: HTMLElement;
     /**
      * Goes with the CSS animations inside of this element, that all last the same: it shows their moment, also if it was ready later or
-     * the page was hidden, and stands still when they end. Without any, it goes on alone.
+     * the page was hidden, and stands still when they end. Without any, it goes on alone. The player of an exported file does not have it,
+     * unless it was built with it.
      */
     steps?: Element;
 }

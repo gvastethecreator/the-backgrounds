@@ -39,6 +39,8 @@ const player = mount(element, plan, { maxFps: 30, steps: banner });
 
 With `steps`, the picture goes with the CSS animations inside of that element and stops when they do. [All the options](docs/player.md#mountelement-plan-options).
 
+The exported files do not use `steps`, so their player comes without it. A program that writes pages that do asks for it: `playerSource({ steps: true })`, or `buildPlayers({ steps: true })`.
+
 | Entry | What it has |
 |---|---|
 | `the-backgrounds/player` | `mount`, and the types `Player`, `PlayerOptions`, `Plan` and `MediaFile` |
@@ -50,7 +52,7 @@ With `steps`, the picture goes with the CSS animations inside of that element an
 | `the-backgrounds/video` | `picture` and `record`: PNG, WebP, MP4, WebM and GIF, in a worker |
 | `the-backgrounds/media`, `the-backgrounds/media/video` | Read and cut the photos and videos that a person brings |
 | `the-backgrounds/contrast` | How well a text reads on a picture |
-| `the-backgrounds/vite` | For the configuration of Vite, not for the browser: `playerSource()`, which gives `virtual:player` to the exports, and `buildPlayers()` |
+| `the-backgrounds/vite` | For the configuration of Vite, not for the browser: `playerSource()`, which gives `virtual:player` to the exports, and `buildPlayers()`. Both take `{ steps: true }` |
 | `the-backgrounds/r/<id>.json` | The files that `shadcn add` takes, to serve them |
 
 `the-backgrounds/video` starts workers from files of its own. With Vite, add the plugin `playerSource()`, or `optimizeDeps: { exclude: ["the-backgrounds"] }`, or its development server does not find them.

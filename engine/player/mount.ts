@@ -5,6 +5,10 @@ declare const WITH_MEDIA: boolean;
 /** See `renderer.ts`. */
 const MEDIA = typeof WITH_MEDIA === "undefined" || WITH_MEDIA;
 
+/** `buildPlayers` makes it false unless it is asked for `steps`, and then the player does not know that option. */
+declare const WITH_STEPS: boolean;
+const STEPS = typeof WITH_STEPS === "undefined" || WITH_STEPS;
+
 /** Steps of a long drawing done per animation frame, so starting up never blocks the page. */
 const STEPS_PER_FRAME = 48;
 /** The longest a frame can count for, in milliseconds. A stall slows the picture; it does not jump. */
@@ -36,7 +40,8 @@ export interface PlayerOptions {
   pauseButton?: HTMLElement;
   /**
    * Goes with the CSS animations inside of this element, that all last the same: it shows their moment, also if it was ready later or
-   * the page was hidden, and stands still when they end. Without any, it goes on alone.
+   * the page was hidden, and stands still when they end. Without any, it goes on alone. The player of an exported file does not have it,
+   * unless it was built with it.
    */
   steps?: Element;
 }
@@ -106,12 +111,13 @@ export function mount(
   /** One of the animations that it goes with. Those of what was hidden and is seen again are others. */
   let guide: Animation | undefined;
   const follow = () => {
+    if (!STEPS) return;
     if (steps && guide?.currentTime == null)
       guide = steps.getAnimations({ subtree: true }).find((each) => each instanceof CSSAnimation);
     return guide?.currentTime == null ? undefined : (guide.currentTime as number) / 1000;
   };
   /** They have ended, and their last moment is the one in sight. */
-  const over = () => guide?.playState === "finished" && follow() === time;
+  const over = () => STEPS && guide?.playState === "finished" && follow() === time;
 
   const visible = () => near && !document.hidden;
   /** Whether time passes, once there is a plan. */
@@ -213,7 +219,7 @@ export function mount(
     plan = next.plan;
     next = undefined;
     renderer.use(plan);
-    const lost = !loaded && (time > 0 || follow() !== undefined);
+    const lost = !loaded && (time > 0 || (STEPS && follow() !== undefined));
     loaded = true;
     frames = spent = 0;
     refresh(lost);
@@ -243,12 +249,12 @@ export function mount(
           if (adapt && gap) judge(gap);
           const passed = Math.min(gap, LONGEST_FRAME) / 1000;
           const before = time;
-          const led = follow();
+          const led = STEPS ? follow() : undefined;
           time = led ?? time + passed;
           // What remembers cannot go back, and to live again all that it missed would take too long.
-          if (time < before || time - before > REPEATABLE) wanted = again;
+          if (STEPS && (time < before || time - before > REPEATABLE)) wanted = again;
           if (MEDIA) {
-            if (led === undefined) {
+            if (!STEPS || led === undefined) {
               // A tenth of what is missing, so that nobody sees it, and never backwards.
               time += Math.min(passed / 2, Math.max(-passed / 2, renderer.media.drift(time) / 10));
             } else {

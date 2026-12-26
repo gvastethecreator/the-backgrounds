@@ -102,7 +102,7 @@ const close = (name: string, gap: Gap, extra = ""): Row => ({
   detail: said(gap) + extra,
 });
 
-const [players, code] = await Promise.all([buildPlayers(), bundlePage()]);
+const [players, stepped, code] = await Promise.all([buildPlayers(), buildPlayers({ steps: true }), bundlePage()]);
 
 const rate = (title: string, plan: ReturnType<typeof planOf>, end: number): Test => async (page) =>
   Object.entries(await run(page, "rates", plan, end)).map(([other, gap]) =>
@@ -372,7 +372,14 @@ const tests: Record<string, Test> = {
   steps: async (page) => {
     const seen = await run(page, "guided", planOf("lights", [["bloom"], ["vignette"]]));
     const near = [seen.late, seen.ahead, seen.back].every((gap) => gap < 0.1);
+    const built = await run(page, "guided", planOf("lights", FULL), stepped.plain);
+    const without = await run(page, "guided", planOf("lights", FULL), players.plain);
     return [
+      {
+        name: "the player of an export only does it if it was built with `steps`",
+        pass: Math.max(built.late, built.ahead, built.back) < 0.1 && built.end === 3 && without.ahead > 0.5,
+        detail: `${(built.ahead * 1000).toFixed(0)} ms away with them, ${(without.ahead * 1000).toFixed(0)} without`,
+      },
       {
         name: "it goes with the CSS animations of the page, also if it was ready later or they jump",
         pass: near && seen.alone > 0.3,
@@ -386,12 +393,16 @@ const tests: Record<string, Test> = {
   },
 
   leaves: async (page) => {
-    const seen = await run(page, "leaves", planOf("lights", FULL));
-    return [{
-      name: "one that goes away while its programs are prepared waits for them",
-      pass: seen.left === 0 && !seen.early && seen.lost,
-      detail: `context ${seen.early ? "lost" : "kept"} meanwhile, ${seen.lost ? "lost" : "kept"} after`,
-    }];
+    const rows: Row[] = [];
+    for (const [who, script] of [["one", undefined], ["and one of an export", players.plain]] as const) {
+      const seen = await run(page, "leaves", planOf("lights", FULL), script);
+      rows.push({
+        name: `${who} that goes away while its programs are prepared waits for them`,
+        pass: seen.left === 0 && !seen.early && seen.lost,
+        detail: `context ${seen.early ? "lost" : "kept"} meanwhile, ${seen.lost ? "lost" : "kept"} after`,
+      });
+    }
+    return rows;
   },
 
   numbers: async (page) => {
@@ -464,7 +475,12 @@ await withGpu(async () => {
   const browser = await launch();
   try {
     if (!asked.length) {
-      for (const [title, player] of [["the player weighs", players.plain], ["and with what reads files,", players.media]] as const) {
+      for (const [title, player] of [
+        ["the player weighs", players.plain],
+        ["and with what reads files,", players.media],
+        ["with `steps`,", stepped.plain],
+        ["and with both,", stepped.media],
+      ] as const) {
         const size = gzipped(player);
         report({ name: `${title} 6 KB at most`, pass: size <= 6144, detail: `${kb(size)} with gzip` });
       }

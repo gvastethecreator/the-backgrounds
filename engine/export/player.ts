@@ -11,6 +11,11 @@ export interface Players {
   media: string;
 }
 
+export interface PlayersOptions {
+  /** Whether they know the option `steps` of `mount`. Off, unless told otherwise: no page of `exportHtml` and the others uses it. */
+  steps?: boolean;
+}
+
 /** What WebGL calls these numbers. A script cannot make the names shorter, and there are so many that they weigh. */
 export const NUMBERS: Readonly<Record<string, number>> = {
   CLAMP_TO_EDGE: 33071, COLOR_ATTACHMENT0: 36064, COLOR_BUFFER_BIT: 16384, COMPLETION_STATUS_KHR: 37297, DRAW_FRAMEBUFFER: 36009,
@@ -31,18 +36,18 @@ export const numbers = (): Plugin => ({
   }),
 });
 
-export async function buildPlayers(): Promise<Players> {
-  const [plain, media] = await Promise.all([buildPlayer(false), buildPlayer(true)]);
+export async function buildPlayers({ steps = false }: PlayersOptions = {}): Promise<Players> {
+  const [plain, media] = await Promise.all([buildPlayer(false, steps), buildPlayer(true, steps)]);
   return { plain, media };
 }
 
 /** `player/mount.ts` as one small script that leaves `Player` behind. */
-async function buildPlayer(media: boolean): Promise<string> {
+async function buildPlayer(media: boolean, steps: boolean): Promise<string> {
   const result = await build({
     configFile: false,
     logLevel: "error",
     plugins: [numbers()],
-    define: { WITH_MEDIA: String(media) },
+    define: { WITH_MEDIA: String(media), WITH_STEPS: String(steps) },
     build: {
       write: false,
       target: "es2022",
@@ -56,7 +61,7 @@ async function buildPlayer(media: boolean): Promise<string> {
 }
 
 /** For the Vite of a program that exports: `import players from "virtual:player"` gives those scripts as text. */
-export function playerSource(): Plugin {
+export function playerSource(options?: PlayersOptions): Plugin {
   const id = "\0virtual:player";
   return {
     name: "player-source",
@@ -66,7 +71,7 @@ export function playerSource(): Plugin {
     async load(asked) {
       if (asked !== id) return;
       for (const file of ["mount", "renderer", "media", "card"]) this.addWatchFile(`${PLAYER}/${file}${KIND}`);
-      return `export default ${JSON.stringify(await buildPlayers())};`;
+      return `export default ${JSON.stringify(await buildPlayers(options))};`;
     },
   };
 }

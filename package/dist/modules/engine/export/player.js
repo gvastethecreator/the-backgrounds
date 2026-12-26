@@ -21,17 +21,17 @@ export const numbers = () => ({
         map: null,
     }),
 });
-export async function buildPlayers() {
-    const [plain, media] = await Promise.all([buildPlayer(false), buildPlayer(true)]);
+export async function buildPlayers({ steps = false } = {}) {
+    const [plain, media] = await Promise.all([buildPlayer(false, steps), buildPlayer(true, steps)]);
     return { plain, media };
 }
 /** `player/mount.ts` as one small script that leaves `Player` behind. */
-async function buildPlayer(media) {
+async function buildPlayer(media, steps) {
     const result = await build({
         configFile: false,
         logLevel: "error",
         plugins: [numbers()],
-        define: { WITH_MEDIA: String(media) },
+        define: { WITH_MEDIA: String(media), WITH_STEPS: String(steps) },
         build: {
             write: false,
             target: "es2022",
@@ -44,7 +44,7 @@ async function buildPlayer(media) {
     return output[0].code.trim();
 }
 /** For the Vite of a program that exports: `import players from "virtual:player"` gives those scripts as text. */
-export function playerSource() {
+export function playerSource(options) {
     const id = "\0virtual:player";
     return {
         name: "player-source",
@@ -56,7 +56,7 @@ export function playerSource() {
                 return;
             for (const file of ["mount", "renderer", "media", "card"])
                 this.addWatchFile(`${PLAYER}/${file}${KIND}`);
-            return `export default ${JSON.stringify(await buildPlayers())};`;
+            return `export default ${JSON.stringify(await buildPlayers(options))};`;
         },
     };
 }

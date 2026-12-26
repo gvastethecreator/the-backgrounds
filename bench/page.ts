@@ -425,8 +425,12 @@ async function recovery(plan: Plan) {
   return result;
 }
 
+/** `mount` of this side, or that of a script of `buildPlayers`. */
+const mountOf = (script?: string): typeof mount => (script ? new Function(`${script};return Player.mount`)() : mount);
+
 /** With `steps`: how far the player is from the CSS animation that it goes with, in seconds, at each point of its life. */
-async function guided(plan: Plan) {
+async function guided(plan: Plan, script?: string) {
+  const mount = mountOf(script);
   const element = frameOf(SMALL, false);
   const sheet = document.createElement("style");
   sheet.textContent = "@keyframes bench{to{opacity:.5}}";
@@ -468,7 +472,8 @@ async function guided(plan: Plan) {
 }
 
 /** Goes away while the card says that it still prepares its programs, and says when its context is let go. */
-async function leaves(plan: Plan) {
+async function leaves(plan: Plan, script?: string) {
+  const mount = mountOf(script);
   const { prototype } = WebGL2RenderingContext;
   const { getProgramParameter } = prototype;
   const COMPLETION_STATUS = 0x91b1;

@@ -169,10 +169,10 @@ Do not run `npm publish`.
 - **In the package the names of the controls are props, attributes and types.** A background whose control has a name that the package uses, such as `variant` or `paused`, does not build. `cell`, `clock` and `settle` travel alone, so they can only use what they receive.
 - **Raise `version`** of a piece with any visible change. Whoever opens an older project is then told.
 - **Node runs these files without a build.** Imports carry their `.ts`, and there is no `enum`, `namespace` or parameter property.
-- **`engine/player/` travels in every export.** It has no dependencies, and must stay within 6 KB with gzip. `bench/engine.ts` measures it. The one that reads files is 4 bytes from that limit.
+- **`engine/player/` travels in every export.** It has no dependencies, and must stay within 6 KB with gzip. `bench/engine.ts` measures it. The one that reads files and knows `steps` is 4 bytes from that limit. `pnpm check` measures the whole page: with Ocean it is almost at its 10 KB.
 - **Everything between passes is linear light multiplied by its opacity.** Only the last step turns it into sRGB. Do not convert before.
 - **The clock is `uPhase`,** 0 to 1 once per loop. Anything that moves takes whole turns of it, or the loop jumps.
-- **`WITH_MEDIA`** is a constant that the build of the exports defines, to leave out what reads files. Where nobody defines it, that code is in.
+- **`WITH_MEDIA` and `WITH_STEPS`** are constants that the build of the exports defines, to leave out what reads files and what goes with CSS animations. Where nobody defines them, that code is in.
 - **Work of others** is named in the file that uses it and in `THIRD_PARTY_NOTICES.md`.
 
 ## What the license asks
