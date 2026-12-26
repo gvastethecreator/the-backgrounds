@@ -153,7 +153,7 @@ Without React, `mountPlan(element, plan, options)`, and `player.update(plan)` to
 This script registers the same HTML element on a page without a build step.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1.0/element.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1.1/element.js"></script>
 ```
 
 ## shadcn

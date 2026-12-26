@@ -13,7 +13,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <AuroraBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -33,7 +33,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <CausticsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -53,7 +53,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <CircuitBoardBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -73,7 +73,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <ColorBandsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -93,7 +93,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <DigitalRainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -113,7 +113,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <DotFieldBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -133,7 +133,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <FoldedRibbonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -153,7 +153,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <FrostPaneBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -173,7 +173,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <GodRaysBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -193,7 +193,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <GuillocheBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -213,7 +213,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <HexGridBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -233,7 +233,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <HorizonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -253,7 +253,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <LinesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -273,7 +273,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <LiquidMetalBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -293,7 +293,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <LouvresBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -313,7 +313,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <MarbleBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -333,7 +333,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <MeshGradientBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -353,7 +353,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <MistRidgesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -373,7 +373,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <NebulaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -393,7 +393,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <NightLightsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -413,7 +413,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <OceanBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -433,7 +433,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <PlasmaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -453,7 +453,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <PointTerrainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -473,7 +473,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <RainOnGlassBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -493,7 +493,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <ReactionDiffusionBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -513,7 +513,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <SilkBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -533,7 +533,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <SkyClockBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -553,7 +553,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <SmokeBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -573,7 +573,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <SoapFilmBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -593,7 +593,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <StillWaterBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -613,7 +613,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <SynthwaveBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -633,7 +633,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <TopographyBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -653,7 +653,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <VoronoiBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -673,7 +673,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.0"
+        "the-backgrounds@^0.1.1"
       ],
       "docs": "Put <WindowLightBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [

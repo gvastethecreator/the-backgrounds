@@ -1,6 +1,6 @@
 {
   "name": "the-backgrounds",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Animated WebGL2 backgrounds that loop without a jump, effects to put over them and the engine that plays them.",
   "homepage": "https://backgrounds.gvaste.dev",

@@ -9,7 +9,7 @@
     "background"
   ],
   "dependencies": [
-    "the-backgrounds@^0.1.0"
+    "the-backgrounds@^0.1.1"
   ],
   "docs": "Put <NebulaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
   "files": [
