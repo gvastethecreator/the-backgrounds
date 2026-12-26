@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aurora",
+  "type": "registry:component",
+  "title": "Aurora",
+  "description": "Northern lights: folded curtains of green and pink rays over a sky with stars.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <AuroraBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/aurora-background.tsx",
+      "type": "registry:component",
+      "content": "import { Aurora, type AuroraProps } from \"the-backgrounds/react/aurora\";\n\n/**\n * Northern lights: folded curtains of green and pink rays over a sky with stars.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function AuroraBackground(props: AuroraProps) {\n  return (\n    <Aurora\n      variant=\"arctic-green\" // or \"solar-storm\", \"pale-veil\", \"quiet-arc\", \"first-light\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "silk",
+  "type": "registry:component",
+  "title": "Silk",
+  "description": "Satin or velvet that fills the page with long soft folds and bands of shine.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <SilkBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/silk-background.tsx",
+      "type": "registry:component",
+      "content": "import { Silk, type SilkProps } from \"the-backgrounds/react/silk\";\n\n/**\n * Satin or velvet that fills the page with long soft folds and bands of shine.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function SilkBackground(props: SilkProps) {\n  return (\n    <Silk\n      variant=\"midnight\" // or \"ivory\", \"organza\", \"velvet\", \"peacock\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

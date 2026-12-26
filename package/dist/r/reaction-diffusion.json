@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reaction-diffusion",
+  "type": "registry:component",
+  "title": "Reaction Diffusion",
+  "description": "A relief that grows by itself and closes into mazes, coral or spots, under a light from the side.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <ReactionDiffusionBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/reaction-diffusion-background.tsx",
+      "type": "registry:component",
+      "content": "import { ReactionDiffusion, type ReactionDiffusionProps } from \"the-backgrounds/react/reaction-diffusion\";\n\n/**\n * A relief that grows by itself and closes into mazes, coral or spots, under a light from the side.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function ReactionDiffusionBackground(props: ReactionDiffusionProps) {\n  return (\n    <ReactionDiffusion\n      variant=\"porcelain\" // or \"living-coral\", \"leopard\", \"lacquer\", \"lichen\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

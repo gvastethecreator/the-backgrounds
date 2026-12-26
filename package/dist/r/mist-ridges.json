@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mist-ridges",
+  "type": "registry:component",
+  "title": "Mist Ridges",
+  "description": "Mountains one behind another, lost in the morning mist.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <MistRidgesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/mist-ridges-background.tsx",
+      "type": "registry:component",
+      "content": "import { MistRidges, type MistRidgesProps } from \"the-backgrounds/react/mist-ridges\";\n\n/**\n * Mountains one behind another, lost in the morning mist.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function MistRidgesBackground(props: MistRidgesProps) {\n  return (\n    <MistRidges\n      variant=\"dawn\" // or \"blue-hour\", \"ink-wash\", \"red-sun\", \"pine-fog\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

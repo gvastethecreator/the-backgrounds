@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "plasma",
+  "type": "registry:component",
+  "title": "Plasma",
+  "description": "Thin veils of light that fold into a stream, a flame or a corona.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <PlasmaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/plasma-background.tsx",
+      "type": "registry:component",
+      "content": "import { Plasma, type PlasmaProps } from \"the-backgrounds/react/plasma\";\n\n/**\n * Thin veils of light that fold into a stream, a flame or a corona.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function PlasmaBackground(props: PlasmaProps) {\n  return (\n    <Plasma\n      variant=\"cold-veil\" // or \"corona\", \"ember\", \"whisper\", \"paper\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

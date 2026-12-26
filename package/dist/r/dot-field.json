@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-field",
+  "type": "registry:component",
+  "title": "Dot Field",
+  "description": "A field of fine dots, crosses or dashes that swell and brighten as a slow wave lifts them.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <DotFieldBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/dot-field-background.tsx",
+      "type": "registry:component",
+      "content": "import { DotField, type DotFieldProps } from \"the-backgrounds/react/dot-field\";\n\n/**\n * A field of fine dots, crosses or dashes that swell and brighten as a slow wave lifts them.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function DotFieldBackground(props: DotFieldProps) {\n  return (\n    <DotField\n      variant=\"night\" // or \"paper\", \"plus\", \"reeds\", \"drop\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

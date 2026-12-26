@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "still-water",
+  "type": "registry:component",
+  "title": "Still Water",
+  "description": "A calm pond that reflects the sky. Now and then a drop opens a ring that fades away.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <StillWaterBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/still-water-background.tsx",
+      "type": "registry:component",
+      "content": "import { StillWater, type StillWaterProps } from \"the-backgrounds/react/still-water\";\n\n/**\n * A calm pond that reflects the sky. Now and then a drop opens a ring that fades away.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function StillWaterBackground(props: StillWaterProps) {\n  return (\n    <StillWater\n      variant=\"pale-pond\" // or \"moon-pool\", \"copper-dusk\", \"reeds\", \"first-drop\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

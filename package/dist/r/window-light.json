@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window-light",
+  "type": "registry:component",
+  "title": "Window Light",
+  "description": "Sun through a window, with the shadows of leaves moving on the wall.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <WindowLightBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/window-light-background.tsx",
+      "type": "registry:component",
+      "content": "import { WindowLight, type WindowLightProps } from \"the-backgrounds/react/window-light\";\n\n/**\n * Sun through a window, with the shadows of leaves moving on the wall.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function WindowLightBackground(props: WindowLightProps) {\n  return (\n    <WindowLight\n      variant=\"morning-plaster\" // or \"blinds\", \"palm\", \"late-gold\", \"moon-gate\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

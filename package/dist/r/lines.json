@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lines",
+  "type": "registry:component",
+  "title": "Lines",
+  "description": "Fine threads that run side by side, bend together and catch the light.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <LinesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/lines-background.tsx",
+      "type": "registry:component",
+      "content": "import { Lines, type LinesProps } from \"the-backgrounds/react/lines\";\n\n/**\n * Fine threads that run side by side, bend together and catch the light.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function LinesBackground(props: LinesProps) {\n  return (\n    <Lines\n      variant=\"silk-threads\" // or \"ridgelines\", \"rings\", \"signal\", \"press\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

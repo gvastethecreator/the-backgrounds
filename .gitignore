@@ -1,0 +1,21 @@
+# Installed and generated
+node_modules/
+dist/
+# Except what a project that installs this repository gets: see `package/build.ts`
+!package/dist/
+*.log
+
+# Local work, not part of the project
+.scratch/
+.local/
+
+# Secrets
+.env
+.env.*
+
+# Editors and systems
+.vscode/*
+!.vscode/tasks.json
+.idea/
+.DS_Store
+Thumbs.db

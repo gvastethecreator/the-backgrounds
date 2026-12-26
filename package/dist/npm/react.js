@@ -1,0 +1,1 @@
+"use client";import{Layer as e}from"./lib/layer.js";import{mountPlan as t}from"./lib/plan.js";import{jsx as n}from"react/jsx-runtime";var r=({plan:r,...i})=>/* @__PURE__ */ n(e,{...i,mount:t,plan:()=>r,mark:r});export{r as Background};

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "point-terrain",
+  "type": "registry:component",
+  "title": "Point Terrain",
+  "description": "Slow hills made of points or of a fine net, seen in perspective until they melt into the haze.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <PointTerrainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/point-terrain-background.tsx",
+      "type": "registry:component",
+      "content": "import { PointTerrain, type PointTerrainProps } from \"the-backgrounds/react/point-terrain\";\n\n/**\n * Slow hills made of points or of a fine net, seen in perspective until they melt into the haze.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function PointTerrainBackground(props: PointTerrainProps) {\n  return (\n    <PointTerrain\n      variant=\"data-sea\" // or \"survey\", \"wide-swell\", \"stipple\", \"overlook\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

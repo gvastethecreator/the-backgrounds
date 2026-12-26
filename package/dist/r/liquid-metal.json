@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "liquid-metal",
+  "type": "registry:component",
+  "title": "Liquid Metal",
+  "description": "A few drops of mercury, glass or lamp wax that join and part, with the lights of a photo studio on them.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <LiquidMetalBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/liquid-metal-background.tsx",
+      "type": "registry:component",
+      "content": "import { LiquidMetal, type LiquidMetalProps } from \"the-backgrounds/react/liquid-metal\";\n\n/**\n * A few drops of mercury, glass or lamp wax that join and part, with the lights of a photo studio on them.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function LiquidMetalBackground(props: LiquidMetalProps) {\n  return (\n    <LiquidMetal\n      variant=\"chrome\" // or \"mercury\", \"clear-glass\", \"warm-lamp\", \"gilt\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

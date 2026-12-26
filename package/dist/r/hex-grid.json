@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hex-grid",
+  "type": "registry:component",
+  "title": "Hex Grid",
+  "description": "Hexagonal plates that rise in groups, with waves of light running through the gaps like an energy shield.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <HexGridBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/hex-grid-background.tsx",
+      "type": "registry:component",
+      "content": "import { HexGrid, type HexGridProps } from \"the-backgrounds/react/hex-grid\";\n\n/**\n * Hexagonal plates that rise in groups, with waves of light running through the gaps like an energy shield.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function HexGridBackground(props: HexGridProps) {\n  return (\n    <HexGrid\n      variant=\"shield\" // or \"relief\", \"outline\", \"signal\", \"basalt\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

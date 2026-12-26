@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soap-film",
+  "type": "registry:component",
+  "title": "Soap Film",
+  "description": "The colors of a soap bubble from very near, black where it is thinnest, that run slowly.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <SoapFilmBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/soap-film-background.tsx",
+      "type": "registry:component",
+      "content": "import { SoapFilm, type SoapFilmProps } from \"the-backgrounds/react/soap-film\";\n\n/**\n * The colors of a soap bubble from very near, black where it is thinnest, that run slowly.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function SoapFilmBackground(props: SoapFilmProps) {\n  return (\n    <SoapFilm\n      variant=\"draining\" // or \"pearl\", \"oil-night\", \"thin-black\", \"violet-drift\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

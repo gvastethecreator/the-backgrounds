@@ -1,0 +1,1 @@
+import{mount as e}from"./player.js";import{r}from"./piece.js";function n(n,t,i,a){let o=t,s={...i},c=e(n,r(o,s),a);return Object.assign(c,{set(e){let n={...s,...e},t=r(o,n);return s=n,c.update(t)}})}export{n as mount};

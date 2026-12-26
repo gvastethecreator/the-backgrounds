@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "synthwave",
+  "type": "registry:component",
+  "title": "Synthwave",
+  "description": "A valley of glowing lines between sharp peaks, with a low sun at its end, and you glide along it.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <SynthwaveBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/synthwave-background.tsx",
+      "type": "registry:component",
+      "content": "import { Synthwave, type SynthwaveProps } from \"the-backgrounds/react/synthwave\";\n\n/**\n * A valley of glowing lines between sharp peaks, with a low sun at its end, and you glide along it.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function SynthwaveBackground(props: SynthwaveProps) {\n  return (\n    <Synthwave\n      variant=\"outrun\" // or \"night-grid\", \"daylight-grid\", \"neon-peaks\", \"red-sun\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

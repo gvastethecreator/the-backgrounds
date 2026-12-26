@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rain-on-glass",
+  "type": "registry:component",
+  "title": "Rain on Glass",
+  "description": "Drops running down a wet window, with a blurred street or garden behind.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <RainOnGlassBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/rain-on-glass-background.tsx",
+      "type": "registry:component",
+      "content": "import { RainOnGlass, type RainOnGlassProps } from \"the-backgrounds/react/rain-on-glass\";\n\n/**\n * Drops running down a wet window, with a blurred street or garden behind.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function RainOnGlassBackground(props: RainOnGlassProps) {\n  return (\n    <RainOnGlass\n      variant=\"night\" // or \"morning\", \"golden\", \"condensation\", \"neon\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

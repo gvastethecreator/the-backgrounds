@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folded-ribbon",
+  "type": "registry:component",
+  "title": "Folded Ribbon",
+  "description": "One wide ribbon of cloth or paper that folds over itself on a plain wall.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <FoldedRibbonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/folded-ribbon-background.tsx",
+      "type": "registry:component",
+      "content": "import { FoldedRibbon, type FoldedRibbonProps } from \"the-backgrounds/react/folded-ribbon\";\n\n/**\n * One wide ribbon of cloth or paper that folds over itself on a plain wall.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function FoldedRibbonBackground(props: FoldedRibbonProps) {\n  return (\n    <FoldedRibbon\n      variant=\"bright-fold\" // or \"satin-night\", \"sheer\", \"regatta\", \"clay\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

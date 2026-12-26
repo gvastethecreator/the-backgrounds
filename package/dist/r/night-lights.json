@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "night-lights",
+  "type": "registry:component",
+  "title": "Night Lights",
+  "description": "City lamps out of focus at night: a road, a far shore or strings of bulbs, as glowing discs.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <NightLightsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/night-lights-background.tsx",
+      "type": "registry:component",
+      "content": "import { NightLights, type NightLightsProps } from \"the-backgrounds/react/night-lights\";\n\n/**\n * City lamps out of focus at night: a road, a far shore or strings of bulbs, as glowing discs.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function NightLightsBackground(props: NightLightsProps) {\n  return (\n    <NightLights\n      variant=\"city\" // or \"anamorphic\", \"distant\", \"festoon\", \"red-light\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

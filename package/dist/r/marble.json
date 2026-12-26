@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marble",
+  "type": "registry:component",
+  "title": "Marble",
+  "description": "A slab of polished stone with a few large veins, and the soft lights of a studio that slide over it.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <MarbleBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/marble-background.tsx",
+      "type": "registry:component",
+      "content": "import { Marble, type MarbleProps } from \"the-backgrounds/react/marble\";\n\n/**\n * A slab of polished stone with a few large veins, and the soft lights of a studio that slide over it.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function MarbleBackground(props: MarbleProps) {\n  return (\n    <Marble\n      variant=\"carrara\" // or \"black-gold\", \"onyx\", \"calacatta\", \"verde\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

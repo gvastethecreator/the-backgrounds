@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sky-clock",
+  "type": "registry:component",
+  "title": "Sky Clock",
+  "description": "A clear sky for each hour, from dawn to a night with stars. It can follow the real time or the scroll.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <SkyClockBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/sky-clock-background.tsx",
+      "type": "registry:component",
+      "content": "import { SkyClock, type SkyClockProps } from \"the-backgrounds/react/sky-clock\";\n\n/**\n * A clear sky for each hour, from dawn to a night with stars. It can follow the real time or the scroll.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function SkyClockBackground(props: SkyClockProps) {\n  return (\n    <SkyClock\n      variant=\"always-dusk\" // or \"morning-air\", \"blue-sunset\", \"local-time\", \"scroll-to-night\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

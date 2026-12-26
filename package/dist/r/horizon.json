@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "horizon",
+  "type": "registry:component",
+  "title": "Horizon",
+  "description": "The thin line of light on the edge of a planet, just before the sun comes out.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <HorizonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/horizon-background.tsx",
+      "type": "registry:component",
+      "content": "import { Horizon, type HorizonProps } from \"the-backgrounds/react/horizon\";\n\n/**\n * The thin line of light on the edge of a planet, just before the sun comes out.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function HorizonBackground(props: HorizonProps) {\n  return (\n    <Horizon\n      variant=\"orbit\" // or \"coal-edge\", \"white-arc\", \"violet-limb\", \"silver-line\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

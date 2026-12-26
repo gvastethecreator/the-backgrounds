@@ -1,0 +1,128 @@
+# the-backgrounds
+
+Animated backgrounds for web pages, drawn live with WebGL2. Each one loops without a jump, answers to its own controls and weighs between 8 and 13 KB with everything it needs. No dependencies.
+
+See them all, with their controls, at <https://backgrounds.gvaste.dev>.
+
+```bash
+npm install the-backgrounds
+```
+
+## React
+
+```tsx
+import { Plasma } from "the-backgrounds/react/plasma";
+
+export function Hero() {
+  return (
+    <section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
+      <Plasma variant="ember" reach={120} pauseButton />
+      <h1>Hello</h1>
+    </section>
+  );
+}
+```
+
+- There is one file for each background, `the-backgrounds/react/<id>`, and only the ones you import are in your page.
+- It fills its parent, behind the rest: the parent needs `position: relative` and `isolation: isolate`. With `style={{ position: "fixed" }}` it goes behind the whole page.
+- **Its controls are its props,** with their limits in the types. Change them at any time.
+- It also works in frameworks that render on the server, such as Next, and React 18 or later in strict mode.
+
+| Every background has | |
+|---|---|
+| `variant` | One of its ready-made looks. The controls go over it |
+| `seed` | A whole number: another composition |
+| `brightness` | 0 to 200, in percent |
+| `loop` | Seconds until it repeats: more is slower |
+| `paused` | |
+| `pauseButton` | A button in the corner to stop it |
+| `fallback` | A CSS background until the first picture, and without WebGL2. It has a color of its own if you do not say |
+| `maxFps`, `maxPixels`, `adapt` | How much it may draw. It already draws less where the device cannot keep up |
+| `className`, `style` | |
+
+## Any page, without a framework
+
+```js
+import { mount } from "the-backgrounds";
+import plasma from "the-backgrounds/plasma";
+
+const player = mount(document.querySelector("#background"), plasma, { variant: "ember", reach: 120 });
+
+player.set({ reach: 140 }); // while it plays
+player.pause();
+player.play();
+player.dispose(); // when the element goes
+```
+
+`#background` is an empty layer behind your content, and must be positioned:
+
+```html
+<div id="background" style="position: fixed; inset: 0; z-index: -1; background: #070302"></div>
+```
+
+The options go after the look: `mount(element, plasma, { reach: 120 }, { paused: true, maxFps: 30 })`. `mount` throws where there is no WebGL2: catch it and the background of the element stays.
+
+## As an HTML element
+
+For Vue, Svelte, Astro, WordPress, Webflow or a page written by hand. Nothing to install:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1/element.js"></script>
+
+<section style="position: relative; isolation: isolate; min-height: 100vh">
+  <the-background piece="plasma" variant="ember" reach="120" pause-button></the-background>
+  <h1>Hello</h1>
+</section>
+```
+
+- If you install the package, `import "the-backgrounds/element"` does the same as that script.
+- It only downloads the background that `piece` names.
+- The controls are attributes, and can change at any time. A place is `core="50 50"`. The colors are written as in a CSS gradient: `colors="#070302, #d8360c 40%, #fff3d0"`.
+- It has `variant`, `seed`, `brightness`, `loop`, `paused`, `pause-button`, `max-fps` and `max-pixels`. For what is seen before the first picture, give it a `background` in your CSS.
+- `document.querySelector("the-background").player` has `pause()`, `play()` and `set()`, once it has arrived.
+
+## With shadcn
+
+```bash
+npx shadcn@latest add https://backgrounds.gvaste.dev/r/plasma.json
+```
+
+It adds a short file to your components, `plasma-background.tsx`, where your values go, and this package.
+
+## With effects
+
+The effects of [the site](https://backgrounds.gvaste.dev), such as Bloom or Grain, come in a plan. Export your background there as HTML and copy its `plan`, all that is between `const plan =` and the end of that script, into a file of yours:
+
+```ts
+import type { Plan } from "the-backgrounds";
+
+export const plan: Plan = { /* what you copied */ };
+```
+
+```tsx
+import { Background } from "the-backgrounds/react";
+import { plan } from "./plan";
+
+<Background plan={plan} pauseButton />;
+```
+
+Without React, `mountPlan(element, plan, options)`, and `player.update(plan)` to change it. The controls are already inside a plan: to change them, go back to the site.
+
+## Good to know
+
+- It stops when it is out of sight or the tab is hidden, and shows a still picture to whoever asks for less motion.
+- Some backgrounds answer to the pointer, if their `pointer` control is above 0.
+- Browsers allow only a few of these in one page, about 16. They count while they are mounted, also out of sight.
+- `piece.variants` and `piece.controls` have the names, the limits and the options of a background, for a panel of your own.
+- In Point Terrain the control `style` is `pieceStyle` in React and `piece-style` in the element, because both have a `style` already.
+- Your Image, which takes a photo or a video, is only on the site. A plan with it plays here.
+
+## License
+
+[Its own](LICENSE.md), which is not an open source license. You can use it in your sites, apps, games and client work, also paid ones. You cannot sell or share the backgrounds on their own, as a template, a UI kit or a pack.
+
+Put this line in the documentation, the credits or the about screen of your project:
+
+> Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)
+
+What it owes to others is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

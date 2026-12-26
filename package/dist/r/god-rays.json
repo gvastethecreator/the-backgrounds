@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "god-rays",
+  "type": "registry:component",
+  "title": "God Rays",
+  "description": "Shafts of light come in from one side and fade in the dust, as the sun in an attic.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <GodRaysBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/god-rays-background.tsx",
+      "type": "registry:component",
+      "content": "import { GodRays, type GodRaysProps } from \"the-backgrounds/react/god-rays\";\n\n/**\n * Shafts of light come in from one side and fade in the dust, as the sun in an attic.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function GodRaysBackground(props: GodRaysProps) {\n  return (\n    <GodRays\n      variant=\"attic\" // or \"followspot\", \"underwater\", \"mist\", \"projector\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

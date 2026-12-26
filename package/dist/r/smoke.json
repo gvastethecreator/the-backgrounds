@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "smoke",
+  "type": "registry:component",
+  "title": "Smoke",
+  "description": "A few thin sheets of smoke that rise, open and curl in the dark, or pale steam on white.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <SmokeBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/smoke-background.tsx",
+      "type": "registry:component",
+      "content": "import { Smoke, type SmokeProps } from \"the-backgrounds/react/smoke\";\n\n/**\n * A few thin sheets of smoke that rise, open and curl in the dark, or pale steam on white.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function SmokeBackground(props: SmokeProps) {\n  return (\n    <Smoke\n      variant=\"wisps\" // or \"low-fog\", \"white-steam\", \"incense\", \"saffron\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

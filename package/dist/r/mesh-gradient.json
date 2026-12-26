@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mesh-gradient",
+  "type": "registry:component",
+  "title": "Mesh Gradient",
+  "description": "Large soft areas of color that melt into each other and drift, like a blurred sunset.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <MeshGradientBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/mesh-gradient-background.tsx",
+      "type": "registry:component",
+      "content": "import { MeshGradient, type MeshGradientProps } from \"the-backgrounds/react/mesh-gradient\";\n\n/**\n * Large soft areas of color that melt into each other and drift, like a blurred sunset.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function MeshGradientBackground(props: MeshGradientProps) {\n  return (\n    <MeshGradient\n      variant=\"sunset\" // or \"sorbet\", \"deep\", \"afterglow\", \"moss\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

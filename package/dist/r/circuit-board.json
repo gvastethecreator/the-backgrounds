@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "circuit-board",
+  "type": "registry:component",
+  "title": "Circuit Board",
+  "description": "Bundles of copper traces that leave a chip, turn, part and end in vias, with signals running along them.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <CircuitBoardBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/circuit-board-background.tsx",
+      "type": "registry:component",
+      "content": "import { CircuitBoard, type CircuitBoardProps } from \"the-backgrounds/react/circuit-board\";\n\n/**\n * Bundles of copper traces that leave a chip, turn, part and end in vias, with signals running along them.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function CircuitBoardBackground(props: CircuitBoardProps) {\n  return (\n    <CircuitBoard\n      variant=\"night\" // or \"blueprint\", \"classic\", \"die\", \"flex\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

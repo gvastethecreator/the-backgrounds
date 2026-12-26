@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-bands",
+  "type": "registry:component",
+  "title": "Color Bands",
+  "description": "Wide bands of sprayed color, as on a printed poster, bare or behind fluted glass.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <ColorBandsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/color-bands-background.tsx",
+      "type": "registry:component",
+      "content": "import { ColorBands, type ColorBandsProps } from \"the-backgrounds/react/color-bands\";\n\n/**\n * Wide bands of sprayed color, as on a printed poster, bare or behind fluted glass.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function ColorBandsBackground(props: ColorBandsProps) {\n  return (\n    <ColorBands\n      variant=\"airbrush\" // or \"fluted\", \"dusk\", \"crescent\", \"reeded-sun\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

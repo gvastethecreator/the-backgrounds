@@ -1,0 +1,68 @@
+{
+  "name": "the-backgrounds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Animated WebGL2 backgrounds that loop without a jump, effects to put over them and the engine that plays them.",
+  "homepage": "https://backgrounds.gvaste.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gvastethecreator/the-backgrounds.git"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "GVASTE (https://github.com/gvastethecreator)",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "files": ["package/dist", "docs/player.md", "THIRD_PARTY_NOTICES.md"],
+  "sideEffects": ["./package/dist/npm/element.js"],
+  "exports": {
+    ".": "./package/dist/npm/index.js",
+    "./element": "./package/dist/npm/element.js",
+    "./element.js": "./package/dist/npm/element.js",
+    "./react": "./package/dist/npm/react.js",
+    "./react/*": "./package/dist/npm/react/*.js",
+    "./player": "./package/dist/modules/engine/player/index.js",
+    "./contract": "./package/dist/modules/engine/contract.js",
+    "./compile": "./package/dist/modules/engine/compile/compile.js",
+    "./export": "./package/dist/modules/engine/export/index.js",
+    "./video": "./package/dist/modules/engine/export/video/index.js",
+    "./media": "./package/dist/modules/engine/media/index.js",
+    "./media/video": "./package/dist/modules/engine/media/video.js",
+    "./contrast": "./package/dist/modules/engine/contrast.js",
+    "./project": "./package/dist/modules/project/index.js",
+    "./catalog": "./package/dist/modules/shaders/catalog.js",
+    "./vite": "./package/dist/modules/engine/export/player.js",
+    "./r/*": "./package/dist/r/*",
+    "./package.json": "./package.json",
+    "./*": "./package/dist/npm/pieces/*.js"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "node package/build.ts",
+    "check": "node bench/check.ts",
+    "shot": "node bench/shot.ts",
+    "bench": "node bench/engine.ts"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.8",
+    "modern-gif": "2.1.0",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vite": ">=8"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "vite": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

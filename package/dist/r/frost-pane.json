@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frost-pane",
+  "type": "registry:component",
+  "title": "Frost Pane",
+  "description": "Colored circles, bars or arches behind frosted glass, one of them sharp against it.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <FrostPaneBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/frost-pane-background.tsx",
+      "type": "registry:component",
+      "content": "import { FrostPane, type FrostPaneProps } from \"the-backgrounds/react/frost-pane\";\n\n/**\n * Colored circles, bars or arches behind frosted glass, one of them sharp against it.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function FrostPaneBackground(props: FrostPaneProps) {\n  return (\n    <FrostPane\n      variant=\"milk\" // or \"behind-dark\", \"arches\", \"lido\", \"stems\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

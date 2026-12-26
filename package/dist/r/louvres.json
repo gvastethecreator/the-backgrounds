@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "louvres",
+  "type": "registry:component",
+  "title": "Louvres",
+  "description": "A wall of slats that slowly turn in a wave and let the light through.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.0"
+  ],
+  "docs": "Put <LouvresBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/louvres-background.tsx",
+      "type": "registry:component",
+      "content": "import { Louvres, type LouvresProps } from \"the-backgrounds/react/louvres\";\n\n/**\n * A wall of slats that slowly turn in a wave and let the light through.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function LouvresBackground(props: LouvresProps) {\n  return (\n    <Louvres\n      variant=\"architect\" // or \"bronze\", \"backlit\", \"awning\", \"flip\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

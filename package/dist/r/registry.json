@@ -1,0 +1,687 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "the-backgrounds",
+  "homepage": "https://backgrounds.gvaste.dev",
+  "items": [
+    {
+      "name": "aurora",
+      "type": "registry:component",
+      "title": "Aurora",
+      "description": "Northern lights: folded curtains of green and pink rays over a sky with stars.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <AuroraBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/aurora-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "caustics",
+      "type": "registry:component",
+      "title": "Caustics",
+      "description": "Threads of sunlight that dance on the bottom of a pool, on sand or on a wall.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <CausticsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/caustics-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "circuit-board",
+      "type": "registry:component",
+      "title": "Circuit Board",
+      "description": "Bundles of copper traces that leave a chip, turn, part and end in vias, with signals running along them.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <CircuitBoardBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/circuit-board-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-bands",
+      "type": "registry:component",
+      "title": "Color Bands",
+      "description": "Wide bands of sprayed color, as on a printed poster, bare or behind fluted glass.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <ColorBandsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/color-bands-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "digital-rain",
+      "type": "registry:component",
+      "title": "Digital Rain",
+      "description": "Columns of glowing signs, digits or ones and zeros that fall like code, near and far, with a soft focus.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <DigitalRainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/digital-rain-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:component",
+      "title": "Dot Field",
+      "description": "A field of fine dots, crosses or dashes that swell and brighten as a slow wave lifts them.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <DotFieldBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/dot-field-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "folded-ribbon",
+      "type": "registry:component",
+      "title": "Folded Ribbon",
+      "description": "One wide ribbon of cloth or paper that folds over itself on a plain wall.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <FoldedRibbonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/folded-ribbon-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "frost-pane",
+      "type": "registry:component",
+      "title": "Frost Pane",
+      "description": "Colored circles, bars or arches behind frosted glass, one of them sharp against it.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <FrostPaneBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/frost-pane-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "god-rays",
+      "type": "registry:component",
+      "title": "God Rays",
+      "description": "Shafts of light come in from one side and fade in the dust, as the sun in an attic.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <GodRaysBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/god-rays-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "guilloche",
+      "type": "registry:component",
+      "title": "Guilloche",
+      "description": "Very fine engraved lines woven into rosettes and borders, as on a banknote.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <GuillocheBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/guilloche-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hex-grid",
+      "type": "registry:component",
+      "title": "Hex Grid",
+      "description": "Hexagonal plates that rise in groups, with waves of light running through the gaps like an energy shield.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <HexGridBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/hex-grid-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "horizon",
+      "type": "registry:component",
+      "title": "Horizon",
+      "description": "The thin line of light on the edge of a planet, just before the sun comes out.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <HorizonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/horizon-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lines",
+      "type": "registry:component",
+      "title": "Lines",
+      "description": "Fine threads that run side by side, bend together and catch the light.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <LinesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/lines-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "liquid-metal",
+      "type": "registry:component",
+      "title": "Liquid Metal",
+      "description": "A few drops of mercury, glass or lamp wax that join and part, with the lights of a photo studio on them.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <LiquidMetalBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/liquid-metal-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "louvres",
+      "type": "registry:component",
+      "title": "Louvres",
+      "description": "A wall of slats that slowly turn in a wave and let the light through.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <LouvresBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/louvres-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marble",
+      "type": "registry:component",
+      "title": "Marble",
+      "description": "A slab of polished stone with a few large veins, and the soft lights of a studio that slide over it.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <MarbleBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/marble-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mesh-gradient",
+      "type": "registry:component",
+      "title": "Mesh Gradient",
+      "description": "Large soft areas of color that melt into each other and drift, like a blurred sunset.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <MeshGradientBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/mesh-gradient-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mist-ridges",
+      "type": "registry:component",
+      "title": "Mist Ridges",
+      "description": "Mountains one behind another, lost in the morning mist.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <MistRidgesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/mist-ridges-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nebula",
+      "type": "registry:component",
+      "title": "Nebula",
+      "description": "A cloud of glowing gas in deep space, with a hot core, dark dust and stars of many colors.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <NebulaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/nebula-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "night-lights",
+      "type": "registry:component",
+      "title": "Night Lights",
+      "description": "City lamps out of focus at night: a road, a far shore or strings of bulbs, as glowing discs.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <NightLightsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/night-lights-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ocean",
+      "type": "registry:component",
+      "title": "Ocean",
+      "description": "Open sea up to the horizon, with waves that come towards you and the sun broken into sparks on them.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <OceanBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/ocean-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plasma",
+      "type": "registry:component",
+      "title": "Plasma",
+      "description": "Thin veils of light that fold into a stream, a flame or a corona.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <PlasmaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/plasma-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "point-terrain",
+      "type": "registry:component",
+      "title": "Point Terrain",
+      "description": "Slow hills made of points or of a fine net, seen in perspective until they melt into the haze.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <PointTerrainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/point-terrain-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rain-on-glass",
+      "type": "registry:component",
+      "title": "Rain on Glass",
+      "description": "Drops running down a wet window, with a blurred street or garden behind.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <RainOnGlassBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/rain-on-glass-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reaction-diffusion",
+      "type": "registry:component",
+      "title": "Reaction Diffusion",
+      "description": "A relief that grows by itself and closes into mazes, coral or spots, under a light from the side.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <ReactionDiffusionBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/reaction-diffusion-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "silk",
+      "type": "registry:component",
+      "title": "Silk",
+      "description": "Satin or velvet that fills the page with long soft folds and bands of shine.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <SilkBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/silk-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sky-clock",
+      "type": "registry:component",
+      "title": "Sky Clock",
+      "description": "A clear sky for each hour, from dawn to a night with stars. It can follow the real time or the scroll.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <SkyClockBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/sky-clock-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "smoke",
+      "type": "registry:component",
+      "title": "Smoke",
+      "description": "A few thin sheets of smoke that rise, open and curl in the dark, or pale steam on white.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <SmokeBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/smoke-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "soap-film",
+      "type": "registry:component",
+      "title": "Soap Film",
+      "description": "The colors of a soap bubble from very near, black where it is thinnest, that run slowly.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <SoapFilmBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/soap-film-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "still-water",
+      "type": "registry:component",
+      "title": "Still Water",
+      "description": "A calm pond that reflects the sky. Now and then a drop opens a ring that fades away.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <StillWaterBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/still-water-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "synthwave",
+      "type": "registry:component",
+      "title": "Synthwave",
+      "description": "A valley of glowing lines between sharp peaks, with a low sun at its end, and you glide along it.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <SynthwaveBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/synthwave-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "topography",
+      "type": "registry:component",
+      "title": "Topography",
+      "description": "Contour lines of slow hills, as on a printed map or in sheets of cut paper.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <TopographyBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/topography-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "voronoi",
+      "type": "registry:component",
+      "title": "Voronoi",
+      "description": "A mosaic of irregular pieces of glass or stone, each one leaning its own way under a moving light.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <VoronoiBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/voronoi-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "window-light",
+      "type": "registry:component",
+      "title": "Window Light",
+      "description": "Sun through a window, with the shadows of leaves moving on the wall.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.1.0"
+      ],
+      "docs": "Put <WindowLightBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/window-light-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
