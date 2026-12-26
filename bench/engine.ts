@@ -358,12 +358,16 @@ const tests: Record<string, Test> = {
     return [{ ...row, pass: row.pass && seen.draws === 0 && seen.shown && seen.nothingToPause }];
   },
 
+  replaced: async (page) => [
+    close("ready waits for the plan that replaced the first", await run(page, "replaced", planOf("stone"), planOf("lights"))),
+  ],
+
   follows: async (page) => {
     const seen = await run(page, "follows", planOf("lights"));
     const [x, y, presence] = seen.there as [number, number, number];
     const near = (value: number, wanted: number) => Math.abs(value - wanted) < 0.02;
     return [{
-      name: "it follows the pointer and the scroll",
+      name: "it follows the pointer and the scroll after the element was hidden",
       pass: seen.before === 0 && near(x, 0.75) && near(y, 0.75) && near(presence, 1) && near(seen.after, 0) && near(seen.scroll, 0.5),
       detail: `at ${x.toFixed(2)}, ${y.toFixed(2)}, there ${presence.toFixed(2)}, gone ${seen.after.toFixed(2)}, scrolled ${seen.scroll.toFixed(2)}`,
     }];
@@ -384,6 +388,11 @@ const tests: Record<string, Test> = {
         name: "it goes with the CSS animations of the page, also if it was ready later or they jump",
         pass: near && seen.alone > 0.3,
         detail: `${[seen.late, seen.ahead, seen.back].map((gap) => (gap * 1000).toFixed(0)).join(", ")} ms away, and alone ${seen.alone.toFixed(2)} s in half a second without them`,
+      },
+      {
+        name: "it follows an animation played again after it ended",
+        pass: seen.replay < 0.1 && built.replay < 0.1,
+        detail: `seconds away: ${seen.replay.toFixed(2)}, exported ${built.replay.toFixed(2)}`,
       },
       {
         ...close("it stands still where they end", seen.picture, `, at ${seen.end} s, ${seen.after} draws after it`),

@@ -287,12 +287,24 @@ export function mediaTests(players: Players, code: string) {
     plays: (_: Page, browser: Browser): Promise<Row[]> =>
       inPage(browser, async (page) => {
         const clip = await run(page, "cut", await run(page, "film", "code", 4, FPS), { from: 0, to: 4, fade: 0 });
-        const { seen, paused, still, moved, draws } = await run(page, "plays", planOf(clip), 2);
+        const plan = planOf(clip);
+        const { seen, paused, still, moved, draws, cancelled } = await run(page, "plays", plan, 2);
+        const held = await run(page, "guidedVideo", plan);
         const away = seen.map(({ time, number }) => {
           const far = Math.abs(((time * FPS) % 120) - number);
           return Math.min(far, 120 - far);
         });
         return [
+          {
+            name: "a paused CSS animation keeps the video at its frame",
+            pass: held.every((frame) => frame === 60),
+            detail: `at 2 s: frames ${held.join(", ")}`,
+          },
+          {
+            name: "disposing a player cancels a pending exact frame",
+            pass: cancelled === "AbortError",
+            detail: cancelled,
+          },
           {
             name: "it plays with the clock of the picture",
             pass: new Set(seen.map(({ number }) => number)).size === seen.length && Math.max(...away) <= 6,

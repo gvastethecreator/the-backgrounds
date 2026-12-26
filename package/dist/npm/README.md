@@ -1,12 +1,13 @@
 # the-backgrounds
 
-Animated backgrounds for web pages, drawn live with WebGL2. Each one loops without a jump, answers to its own controls and weighs between 8 and 13 KB with everything it needs. No dependencies.
-
-See them all, with their controls, at <https://backgrounds.gvaste.dev>.
+Install from GitHub with the full commit SHA. This is the only installation method available today.
 
 ```bash
-npm install the-backgrounds
+pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
 ```
+
+See the animated WebGL2 backgrounds and try their controls at <https://backgrounds.gvaste.dev>.
+Each background loops without a jump and weighs between 8 and 13 KB with its player, gzipped.
 
 ## React
 
@@ -51,7 +52,7 @@ const player = mount(document.querySelector("#background"), plasma, { variant: "
 player.set({ reach: 140 }); // while it plays
 player.pause();
 player.play();
-player.dispose(); // when the element goes
+// Call player.dispose() when you remove the element.
 ```
 
 `#background` is an empty layer behind your content, and must be positioned:
@@ -64,30 +65,23 @@ The options go after the look: `mount(element, plasma, { reach: 120 }, { paused:
 
 ## As an HTML element
 
-For Vue, Svelte, Astro, WordPress, Webflow or a page written by hand. Nothing to install:
+Import the element once in your JavaScript.
+
+```js
+import "the-backgrounds/element";
+```
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1/element.js"></script>
-
 <section style="position: relative; isolation: isolate; min-height: 100vh">
   <the-background piece="plasma" variant="ember" reach="120" pause-button></the-background>
   <h1>Hello</h1>
 </section>
 ```
 
-- If you install the package, `import "the-backgrounds/element"` does the same as that script.
 - It only downloads the background that `piece` names.
 - The controls are attributes, and can change at any time. A place is `core="50 50"`. The colors are written as in a CSS gradient: `colors="#070302, #d8360c 40%, #fff3d0"`.
 - It has `variant`, `seed`, `brightness`, `loop`, `paused`, `pause-button`, `max-fps` and `max-pixels`. For what is seen before the first picture, give it a `background` in your CSS.
 - `document.querySelector("the-background").player` has `pause()`, `play()` and `set()`, once it has arrived.
-
-## With shadcn
-
-```bash
-npx shadcn@latest add https://backgrounds.gvaste.dev/r/plasma.json
-```
-
-It adds a short file to your components, `plasma-background.tsx`, where your values go, and this package.
 
 ## With effects
 
@@ -116,6 +110,32 @@ Without React, `mountPlan(element, plan, options)`, and `player.update(plan)` to
 - `piece.variants` and `piece.controls` have the names, the limits and the options of a background, for a panel of your own.
 - In Point Terrain the control `style` is `pieceStyle` in React and `piece-style` in the element, because both have a `style` already.
 - Your Image, which takes a photo or a video, is only on the site. A plan with it plays here.
+
+## Coming with the first release
+
+The npm package, CDN script and shadcn registry will become available with the first release.
+
+### npm
+
+```bash
+npm install the-backgrounds
+```
+
+### HTML from the CDN
+
+This script will register the same HTML element on a page without a build step.
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1/element.js"></script>
+```
+
+### shadcn
+
+```bash
+npx shadcn@latest add https://backgrounds.gvaste.dev/r/plasma.json
+```
+
+It will add a short file to your components, `plasma-background.tsx`, where your values go, and this package.
 
 ## License
 

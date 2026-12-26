@@ -459,6 +459,9 @@ async function guided(plan: Plan, script?: string) {
   const after = await countDraws();
   player.draw(player.time);
   const picture = compare(pixels(player), await pictureAt(plan, 3));
+  animation.play();
+  await frames(8);
+  const replay = gap();
   player.dispose();
   // Without an animation in there it plays alone.
   banner.remove();
@@ -468,7 +471,7 @@ async function guided(plan: Plan, script?: string) {
   const alone = other.time;
   other.dispose();
   element.remove();
-  return { late, ahead, back, end, after, alone, picture };
+  return { late, ahead, back, end, after, alone, picture, replay };
 }
 
 /** Goes away while the card says that it still prepares its programs, and says when its context is let go. */
@@ -505,6 +508,23 @@ function misnamed(numbers: Readonly<Record<string, number>>) {
   return Object.keys(numbers).filter((name) => !known.some((names) => names?.[name] === numbers[name]));
 }
 
+/** The first plan can be replaced before the first animation frame. */
+async function replaced(first: Plan, last: Plan) {
+  const element = frameOf(SMALL);
+  const player = mount(element, first);
+  try {
+    const changed = player.update(last);
+    await player.ready;
+    player.draw(0);
+    const shown = pixels(player);
+    await changed;
+    return compare(shown, await pictureAt(last, 0));
+  } finally {
+    player.dispose();
+    element.remove();
+  }
+}
+
 /** Whether a playing picture goes after the pointer and the scroll of the page. */
 async function follows(plan: Plan) {
   const element = frameOf(SMALL, false);
@@ -516,6 +536,10 @@ async function follows(plan: Plan) {
   await wait(300);
   const { pointer } = player.inputs;
   const before = pointer[2];
+  element.hidden = true;
+  dispatchEvent(new PointerEvent("pointermove", { clientX: 20, clientY: 10 }));
+  element.hidden = false;
+  await frames(5);
   dispatchEvent(new PointerEvent("pointermove", { clientX: 480, clientY: 90, pointerType: "mouse" }));
   await wait(1200);
   const there = [...pointer];
@@ -663,7 +687,7 @@ async function video(plan: Plan, size: Size, fps: number) {
 const bench = {
   adapts, button, once, scaled, fallback: fallbackOf,
   players: () => players,
-  rates, same, lap, halo, change, idle, reduced, mounts, recovery, follows, guided, leaves, misnamed, against,
+  rates, same, lap, halo, change, idle, reduced, mounts, recovery, replaced, follows, guided, leaves, misnamed, against,
   judge, picture, sheet, video,
   ...media,
 };

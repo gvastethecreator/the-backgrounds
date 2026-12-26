@@ -26,7 +26,6 @@ export function createMedia(gl) {
         const file = {
             src,
             seconds,
-            asked: false,
             rate: 1,
             raw: gl.createTexture(),
             texture: gl.createTexture(),
@@ -85,6 +84,11 @@ export function createMedia(gl) {
         files.delete(file.src);
         file.picture?.close();
         if (file.video) {
+            // Wake a waiting draw before the decoder goes away. It must not ask for another frame.
+            if (file.arrive) {
+                file.error ??= new DOMException("", "AbortError");
+                file.arrive();
+            }
             file.video.onerror = null;
             file.video.pause();
             // This is how a browser lets go of the decoder.
@@ -244,7 +248,7 @@ export function createMedia(gl) {
                     // same place: a browser does not jump to where it is, and no frame would come.
                     await jump(file, place + INSIDE);
                 }
-                if (file.aimed !== place)
+                if (!file.error && file.aimed !== place)
                     await jump(file, place);
                 if (file.error)
                     throw file.error;

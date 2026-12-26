@@ -17,13 +17,13 @@ pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
 ```tsx
 import { Plasma } from "the-backgrounds/react/plasma";
 
-<section style={{ position: "relative", isolation: "isolate" }}>
+<section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
   <Plasma variant="ember" reach={120} />
   <h1>Hello</h1>
 </section>
 ```
 
-One component for each background, with its controls as props, between 8 and 12 KB each. There is also a function for any page, an HTML element, `<the-background piece="plasma">`, and a registry for shadcn. [How to use it](package/README.md).
+One component for each background, with its controls as props, between 8 and 13 KB each with gzip. There is also a function for any page, an HTML element, `<the-background piece="plasma">`, and a registry for shadcn. [How to use it](package/README.md).
 
 ## In a program of your own
 

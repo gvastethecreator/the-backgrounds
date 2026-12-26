@@ -22,7 +22,7 @@ export interface PlayerOptions {
 }
 export interface Player {
     readonly canvas: HTMLCanvasElement;
-    /** The first plan is compiled and its files read. Rejects with what went wrong. */
+    /** The first plan to reach the screen is compiled and its files read. Rejects with what went wrong. */
     readonly ready: Promise<void>;
     /** Seconds played. */
     readonly time: number;
@@ -42,7 +42,7 @@ export interface Player {
     /**
      * The same two for a file: they wait until each video of the scene is at its very frame. `draw` and
      * `seek` show the one there is, and the right one when it comes. Pause it first, and read the canvas
-     * as soon as it answers. Only a player with media has them.
+     * as soon as it answers. Disposing while waiting for a frame rejects with AbortError. Only a player with media has them.
      */
     drawExact(time: number): Promise<void>;
     seekExact(time: number): Promise<void>;

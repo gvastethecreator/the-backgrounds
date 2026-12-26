@@ -9,14 +9,11 @@ export function createRenderer(gl, inputs) {
     const parallel = gl.getExtension("KHR_parallel_shader_compile");
     if (!gl.getExtension("EXT_color_buffer_float") &&
         !gl.getExtension("EXT_color_buffer_half_float")) {
-        throw new Error("This device cannot draw to 16-bit images.");
+        throw new Error("16-bit images are not available.");
     }
     const canvas = gl.canvas;
     const media = MEDIA ? createMedia(gl) : undefined;
     const programs = new Map();
-    const locations = new WeakMap();
-    /** Only where the browser does not say when a program is ready, as in Firefox: a mark behind it in the line of what the card has to do. */
-    const marks = new WeakMap();
     const images = new Map();
     let plan;
     let width = 1;
@@ -26,22 +23,21 @@ export function createRenderer(gl, inputs) {
     /** By image, all that decides what a pass drawn once shows, apart from the size. */
     const contents = new Map();
     /** Whether a program can be asked about, used or deleted without the page waiting for it. */
-    const isLinked = (program) => {
+    const isLinked = ({ program, mark }) => {
         if (gl.isContextLost())
             return true;
         if (parallel)
             return gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
-        const mark = marks.get(program);
         return !mark || gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED;
     };
     const build = (source) => {
         const program = link(gl, source);
-        locations.set(program, new Map());
+        // Without parallel compilation, put a mark behind the program in the queue.
         const mark = parallel ? null : gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-        if (mark)
-            marks.set(program, mark);
         gl.flush();
-        return program;
+        const built = { program, mark, known: new Map() };
+        programs.set(source, built);
+        return built;
     };
     const whole = (side) => Math.max(1, Math.round(side));
     const sizeOf = ({ size, cell }) => {
@@ -79,7 +75,7 @@ export function createRenderer(gl, inputs) {
                 continue;
             const textures = Array.from({ length: pass.memory ? 2 : 1 }, () => createTexture(w, h));
             if (old && pass.memory) {
-                gl.bindFramebuffer(gl.READ_FRAMEBUFFER, old.textures[old.current].buffer);
+                gl.bindFramebuffer(gl.READ_FRAMEBUFFER, old.textures[0].buffer);
                 gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, textures[0].buffer);
                 gl.blitFramebuffer(0, 0, old.width, old.height, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.LINEAR);
             }
@@ -92,14 +88,12 @@ export function createRenderer(gl, inputs) {
                 width: w,
                 height: h,
                 textures,
-                current: 0,
                 drawn: "",
             });
         }
     };
-    const paint = (pass, time) => {
-        const program = programs.get(plan.shaders[pass.shader]);
-        const known = locations.get(program);
+    const paint = (pass, time, image) => {
+        const { program, known } = programs.get(plan.shaders[pass.shader]);
         const locate = (name) => {
             if (!known.has(name))
                 known.set(name, gl.getUniformLocation(program, name));
@@ -113,21 +107,21 @@ export function createRenderer(gl, inputs) {
         gl.useProgram(program);
         let unit = 0;
         for (const [name, source] of Object.entries(pass.reads)) {
-            const image = images.get(source);
-            const file = MEDIA && !image;
+            const input = images.get(source);
+            const file = MEDIA && !input;
             gl.activeTexture(gl.TEXTURE0 + unit);
-            gl.bindTexture(gl.TEXTURE_2D, file ? media.texture(source) : image.textures[image.current].texture);
+            gl.bindTexture(gl.TEXTURE_2D, file ? media.texture(source) : input.textures[0].texture);
             gl.uniform1i(locate(name), unit++);
             if (!file)
-                set(`${name}Age`, time - (image.written ?? time));
+                set(`${name}Age`, time - (input.written ?? time));
         }
         let size = [width, height];
-        const image = pass.output ? images.get(pass.output) : undefined;
         if (image) {
             size = [image.width, image.height];
+            // The first texture is always the newest. Read it above before swapping.
             if (pass.memory)
-                image.current = 1 - image.current;
-            gl.bindFramebuffer(gl.FRAMEBUFFER, image.textures[image.current].buffer);
+                image.textures.reverse();
+            gl.bindFramebuffer(gl.FRAMEBUFFER, image.textures[0].buffer);
         }
         else {
             // Resizing blanks the canvas, so it waits until there is a picture to put in it.
@@ -140,7 +134,7 @@ export function createRenderer(gl, inputs) {
         gl.viewport(0, 0, ...size);
         const short = Math.min(width, height);
         const values = {
-            uSize: [...size],
+            uSize: size,
             uFrame: [width / short, height / short],
             uTexel: 1 / Math.min(...size),
             uPx: density / short,
@@ -171,19 +165,19 @@ export function createRenderer(gl, inputs) {
                 image.drawn = content;
             }
             if (!pass.memory || !image) {
-                paint(pass, time);
+                paint(pass, time, image);
             }
             else if (pass.memory === "frame") {
                 if (image.written !== undefined && time - image.written < SOONEST)
                     continue;
-                paint(pass, time);
+                paint(pass, time, image);
                 image.written = time;
             }
             else {
                 const { rate, warmup } = pass.memory;
                 const due = warmup + Math.floor((time - image.origin) * rate + 1e-6);
                 while (image.steps <= Math.max(0, due)) {
-                    paint(pass, time);
+                    paint(pass, time, image);
                     image.steps++;
                     yield;
                 }
@@ -205,16 +199,12 @@ export function createRenderer(gl, inputs) {
         },
         /** Starts compiling what `next` needs. Call until it says true. Throws the driver's log. */
         compile(next) {
-            for (const source of next.shaders) {
-                if (!programs.has(source))
-                    programs.set(source, build(source));
-            }
+            const wanted = next.shaders.map((source) => programs.get(source) ?? build(source));
             // Also when it waits for the shaders, so that both go at once.
             const loaded = !MEDIA || media.load(next);
-            const wanted = next.shaders.map((source) => programs.get(source));
             if (gl.isContextLost() || !wanted.every(isLinked))
                 return false;
-            for (const program of wanted) {
+            for (const { program } of wanted) {
                 if (gl.getProgramParameter(program, gl.LINK_STATUS))
                     continue;
                 const logs = gl.getAttachedShaders(program).map((shader) => gl.getShaderInfoLog(shader));
@@ -234,7 +224,7 @@ export function createRenderer(gl, inputs) {
                 const before = Object.values(reads).map((name) => (MEDIA && next.media?.[name]?.src) || contents.get(name));
                 contents.set(output, JSON.stringify([next.shaders[shader], values, before]));
             }
-            for (const [source, program] of programs) {
+            for (const [source, { program }] of programs) {
                 if (next.shaders.includes(source))
                     continue;
                 gl.deleteProgram(program);

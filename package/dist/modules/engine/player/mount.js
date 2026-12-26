@@ -53,34 +53,36 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
             guide = steps.getAnimations({ subtree: true }).find((each) => each instanceof CSSAnimation);
         return guide?.currentTime == null ? undefined : guide.currentTime / 1000;
     };
-    /** They have ended, and their last moment is the one in sight. */
-    const over = () => STEPS && guide?.playState === "finished" && follow() === time;
+    const held = () => STEPS && guide?.currentTime != null && guide.playState !== "running";
     const visible = () => near && !document.hidden;
     /** Whether time passes, once there is a plan. */
-    const going = () => visible() && !paused && !reduced.matches && !over();
-    const moving = () => loaded && going();
+    const going = () => visible() && !paused && !reduced.matches;
+    const moving = () => loaded && going() && !(held() && follow() === time);
     const forward = () => renderer.draw(time);
     const again = () => renderer.seek(time, time > REPEATABLE ? time : 0);
     const schedule = () => {
         if (MEDIA && !renderer.media.exact)
-            renderer.media.play(going(), time);
-        if (!request && (next || moving() || (loaded && visible() && (wanted || drawing)))) {
+            renderer.media.play(going() && !held(), time);
+        // A CSS animation may be played again or taken elsewhere without an event. Watch its clock without drawing.
+        if (!request && (next || (loaded && (going() || (visible() && (wanted || drawing)))))) {
             request = requestAnimationFrame(tick);
         }
     };
     /** Where the pointer and the scroll are. The picture goes after them. */
-    const goal = [0.5, 0.5, 0];
+    let goal = [...inputs.pointer];
     let scrolled = 0;
     const sense = (event) => {
         const box = element.getBoundingClientRect();
+        if (!box.width || !box.height)
+            return;
         // A fixed element has no `offsetParent`, and does not move: what counts is the page.
         const gone = (element.offsetParent ? -box.top : scrollY) / box.height;
-        scrolled = Math.min(1, Math.max(0, gone || 0));
+        scrolled = Math.min(1, Math.max(0, gone));
         if (!event)
             return;
-        goal[0] = (event.clientX - box.left) / box.width;
-        goal[1] = 1 - (event.clientY - box.top) / box.height;
-        goal[2] = goal[0] >= 0 && goal[0] <= 1 && goal[1] >= 0 && goal[1] <= 1 ? 1 : 0;
+        const x = (event.clientX - box.left) / box.width;
+        const y = 1 - (event.clientY - box.top) / box.height;
+        goal = [x, y, x >= 0 && x <= 1 && y >= 0 && y <= 1 ? 1 : 0];
     };
     const leave = (event) => {
         if (event.type === "pointerleave" || event.pointerType !== "mouse")
@@ -142,7 +144,7 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         if (MEDIA && !moving())
             renderer.media.aim(time, !reduced.matches);
         // A still picture also needs its past drawn again, or it would keep showing the old one.
-        wanted = lost || reduced.matches || ((paused || over()) && plan.settle > 0) ? again : forward;
+        wanted = lost || reduced.matches || ((paused || held()) && plan.settle > 0) ? again : forward;
         schedule();
     };
     /** A video that stood still has moved, or has stopped at the frame after the one that was drawn. */
@@ -208,9 +210,9 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
                         }
                         else {
                             // The videos stand at the last frame, or go where the page has jumped to.
-                            if (over())
+                            if (held())
                                 renderer.media.play(false, time);
-                            if (over() || Math.abs(time - before) > 1)
+                            if (held() || Math.abs(time - before) > 1)
                                 renderer.media.aim(time);
                         }
                     }
@@ -230,6 +232,8 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
     }
     /** Draws in this same call, for an export or a test. */
     const now = (work) => {
+        if (MEDIA)
+            renderer.media.aim(time);
         wanted = undefined;
         while (!work.next().done)
             ;
@@ -241,7 +245,7 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         media.exact = true;
         wanted = drawing = undefined;
         try {
-            for (const wait of work())
+            for (const wait of work)
                 if (wait)
                     await wait;
             show();
@@ -284,11 +288,16 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         label();
         pauseButton.append(button);
     }
-    const update = (value) => new Promise((done, fail) => {
-        next?.done();
-        next = { plan: value, done, fail };
-        schedule();
-    });
+    const update = (value) => {
+        const before = next;
+        const pending = new Promise((done, fail) => {
+            next = { plan: value, done, fail };
+            schedule();
+        });
+        // Until there is a picture to draw, ready waits for the replacement too.
+        before?.done(loaded ? undefined : pending);
+        return pending;
+    };
     const resized = new ResizeObserver(() => {
         measure();
         if (loaded)
@@ -300,8 +309,8 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
     }, { rootMargin: "64px" });
     const listeners = new AbortController();
     const { signal } = listeners;
-    document.addEventListener("visibilitychange", schedule, { signal });
     const passive = { signal, passive: true };
+    document.addEventListener("visibilitychange", schedule, passive);
     addEventListener("pointermove", sense, passive);
     addEventListener("pointerup", leave, passive);
     addEventListener("pointercancel", leave, passive);
@@ -313,7 +322,7 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         if (loaded)
             refresh();
     };
-    reduced.addEventListener("change", calm, { signal });
+    reduced.addEventListener("change", calm, passive);
     canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
         loaded = false;
@@ -328,18 +337,19 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         measure();
         next ??= { plan, done() { }, fail: console.error };
         schedule();
-    }, { signal });
+    }, passive);
     measure();
     sense();
     inputs.scroll = scrolled;
     const ready = update(plan);
     resized.observe(element);
     seen.observe(element);
-    const place = (value) => {
+    const place = (value, draw) => {
         placed = true;
         time = value;
+        return draw(time);
     };
-    const player = {
+    return {
         canvas,
         ready,
         inputs,
@@ -349,18 +359,12 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
         play: () => turn(false),
         pause: () => turn(true),
         update,
-        draw(value) {
-            place(value);
-            if (MEDIA)
-                renderer.media.aim(time);
-            now(renderer.draw(time));
-        },
-        seek(value) {
-            place(value);
-            if (MEDIA)
-                renderer.media.aim(time);
-            now(renderer.seek(time));
-        },
+        draw: (value) => now(place(value, renderer.draw)),
+        seek: (value) => now(place(value, renderer.seek)),
+        ...(MEDIA && {
+            drawExact: (value) => exactly(place(value, renderer.draw)),
+            seekExact: (value) => exactly(place(value, renderer.seek)),
+        }),
         dispose() {
             cancelAnimationFrame(request);
             listeners.abort();
@@ -383,17 +387,4 @@ export function mount(element, plan, { maxPixels = 2_304_000, paused = false, ma
             close();
         },
     };
-    if (MEDIA) {
-        Object.assign(player, {
-            drawExact(value) {
-                place(value);
-                return exactly(() => renderer.draw(time));
-            },
-            seekExact(value) {
-                place(value);
-                return exactly(() => renderer.seek(time));
-            },
-        });
-    }
-    return player;
 }

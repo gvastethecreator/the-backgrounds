@@ -82,11 +82,11 @@ const cut = async ({ src }: MediaFile, order: Cut) => {
 };
 const about = async ({ src }: MediaFile) => readVideo(await blobOf(src));
 
-async function open(plan: Plan, size = [WIDTH, HEIGHT], left = -9999) {
+async function open(plan: Plan, size = [WIDTH, HEIGHT], left = -9999, steps?: Element) {
   const element = document.createElement("div");
   element.style.cssText = `position:absolute;top:0;left:${left}px;width:${size[0]}px;height:${size[1]}px`;
   document.body.append(element);
-  const player = mount(element, plan, { maxPixels: Infinity, adapt: false, paused: left < 0 });
+  const player = mount(element, plan, { maxPixels: Infinity, adapt: false, paused: left < 0, ...(steps && { steps }) });
   const close = () => {
     player.dispose();
     element.remove();
@@ -163,8 +163,34 @@ async function plays(plan: Plan, stop: number) {
   } while (draws && ++rounds < 10);
   const after = draws;
   const moved = look();
+  const seeking = player.seekExact(stop + 1);
   player.close();
-  return { seen, paused, still, moved, draws: after };
+  const cancelled = await Promise.race([
+    seeking.then(() => "completed", (error: Error) => error.name),
+    wait(500).then(() => "pending"),
+  ]);
+  return { seen, paused, still, moved, draws: after, cancelled };
+}
+
+/** A paused CSS animation holds the video at the same numbered frame. */
+async function guidedVideo(plan: Plan) {
+  const sheet = document.createElement("style");
+  sheet.textContent = "@keyframes guide{to{opacity:.5}}";
+  const cue = document.createElement("div");
+  cue.style.animation = "guide 4s linear paused";
+  document.body.append(sheet, cue);
+  cue.getAnimations()[0]!.currentTime = 2000;
+  const player = await open(plan, undefined, 0, cue);
+  const sample = async () => {
+    await new Promise((done) => setTimeout(done, 500));
+    player.draw(player.time);
+    return numberIn(player);
+  };
+  const held = [await sample(), await sample()];
+  player.close();
+  cue.remove();
+  sheet.remove();
+  return held;
 }
 
 const gapOf = (a: Uint8Array, b: Uint8Array) => {
@@ -252,4 +278,4 @@ async function broken(good: Plan, bad: Plan) {
   return { first, later, color };
 }
 
-export const media = { film, cut, about, look, numbers, plays, steps, photos, pack, broken };
+export const media = { film, cut, about, look, numbers, plays, guidedVideo, steps, photos, pack, broken };

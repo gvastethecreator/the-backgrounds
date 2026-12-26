@@ -51,13 +51,13 @@ pnpm add "github:gvastethecreator/the-backgrounds#<commit>"
 ```tsx
 import { Plasma } from "the-backgrounds/react/plasma";
 
-<section style={{ position: "relative", isolation: "isolate" }}>
+<section style={{ position: "relative", isolation: "isolate", minHeight: "100vh" }}>
   <Plasma variant="ember" reach={120} />
 </section>
 ```
 
 - The other ways, without React, as an HTML element, with shadcn and with effects, are in [package/README.md](package/README.md). The address of the CDN and the one of shadcn that it gives do not answer yet.
-- One background with its player is between 8 and 12 KB with gzip. `pnpm package` says each one.
+- One background with its player is between 8 and 13 KB with gzip. `pnpm package` says each one.
 - The names and limits of the controls are in its types: `package/dist/npm/pieces/<id>.d.ts`, or `controls` in `shaders/backgrounds/<id>.ts`.
 - It has every background except those that take a photo or a video of the person. The effects only come inside a plan.
 
@@ -83,6 +83,7 @@ const planOf = (amount: number) =>
   });
 
 const player = mount(element, planOf(0.4));
+await player.ready;
 await player.update(planOf(0.8));
 ```
 
@@ -169,7 +170,7 @@ Do not run `npm publish`.
 - **In the package the names of the controls are props, attributes and types.** A background whose control has a name that the package uses, such as `variant` or `paused`, does not build. `cell`, `clock` and `settle` travel alone, so they can only use what they receive.
 - **Raise `version`** of a piece with any visible change. Whoever opens an older project is then told.
 - **Node runs these files without a build.** Imports carry their `.ts`, and there is no `enum`, `namespace` or parameter property.
-- **`engine/player/` travels in every export.** It has no dependencies, and must stay within 6 KB with gzip. `bench/engine.ts` measures it. The one that reads files and knows `steps` is 4 bytes from that limit. `pnpm check` measures the whole page: with Ocean it is almost at its 10 KB.
+- **`engine/player/` travels in every export.** It has no dependencies, and must stay within 6 KB with gzip. `bench/engine.ts` measures it. The one that reads files and knows `steps` is close to that limit. `pnpm check` measures the whole page: with Ocean it is almost at its 10 KB.
 - **Everything between passes is linear light multiplied by its opacity.** Only the last step turns it into sRGB. Do not convert before.
 - **The clock is `uPhase`,** 0 to 1 once per loop. Anything that moves takes whole turns of it, or the loop jumps.
 - **`WITH_MEDIA` and `WITH_STEPS`** are constants that the build of the exports defines, to leave out what reads files and what goes with CSS animations. Where nobody defines them, that code is in.

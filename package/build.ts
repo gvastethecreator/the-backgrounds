@@ -130,7 +130,7 @@ await writeModules(tsc);
 
 for (const [name, body] of Object.entries({
   "package.json": text("package/package.json"),
-  "README.md": text("package/README.md"),
+  "README.md": text("package/README.md").replaceAll("](../", "]("),
   "LICENSE.md": text("LICENSE.md"),
   "THIRD_PARTY_NOTICES.md": noticesOf(text("THIRD_PARTY_NOTICES.md")),
 })) write(`${OUT}/${name}`, body);

@@ -43,18 +43,18 @@ It puts a canvas as the first child of `element`, which must be positioned, and 
 | `maxPixels` | `2304000` | The most that the canvas has |
 | `adapt` | `true` | Draws less if the device cannot keep up |
 | `pauseButton` | none | The element that gets a pause button in its corner. With `document.body`, that of the window |
-| `steps` | none | An element with CSS animations inside, that all last the same. The picture goes with them: it shows their moment, also if it was ready later or they jump, and stands still when they end. With no animation in there, it goes on alone. The package has it, and the exported files do not: [to have it in yours](../README.md#in-a-program-of-your-own) |
+| `steps` | none | An element whose CSS animations have the same duration. The picture follows their clock, including jumps, pauses and restarts. Without an animation it plays on its own. To enable this in an export, [build the player with steps](../README.md#in-a-program-of-your-own). |
 
 | Player | |
 |---|---|
-| `ready` | A promise: compiled and its files read. It rejects with the error of the shader or of the file |
+| `ready` | Resolves when the first plan is ready to draw. If you replace it during loading, it waits for the replacement. Shader and file errors reject it |
 | `play()`, `pause()` | |
 | `update(plan)` | Another plan, without a blank: the old one stays until the new one is ready. Returns a promise |
 | `inputs.value` | A number of yours, for a piece of your own that reads `uValue`. Of the ones here only Sky Clock reads it, when it follows the clock, and then the player itself writes the hour in it |
 | `inputs.pointer`, `inputs.scroll` | They follow the page while it plays. Paused, you can set them, and then call `draw` |
 | `time` | Seconds played |
 | `seek(time)`, `draw(time)` | Draw that moment now. `draw` goes forward from the last picture; `seek` does not need it |
-| `seekExact(time)`, `drawExact(time)` | The same for a scene with a video, waiting for its exact frame. Pause it first |
+| `seekExact(time)`, `drawExact(time)` | The same for a scene with a video, waiting for its exact frame. Pause it first. Disposing the player while it waits rejects the request with `AbortError` |
 | `canvas` | |
 | `dispose()` | Takes everything away and frees the graphics card, once it has finished with what it was preparing. Call it when the element goes |
 
