@@ -162,7 +162,6 @@ await writeModules(tsc);
 for (const [name, body] of Object.entries({
   "package.json": text("package/package.json"),
   "README.md": text("package/README.md")
-    .replace(/## Install from GitHub\n[\s\S]*?(?=## Install from npm\n)/, "")
     .replaceAll("](../", "](https://github.com/gvastethecreator/the-backgrounds/blob/main/"),
   "LICENSE.md": text("LICENSE.md"),
   "THIRD_PARTY_NOTICES.md": noticesOf(text("THIRD_PARTY_NOTICES.md")),

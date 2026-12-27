@@ -34,6 +34,30 @@
         "typecheck"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "Package",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "package"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Bench",
+      "type": "shell",
+      "command": "pnpm",
+      "args": [
+        "run",
+        "bench"
+      ],
+      "problemMatcher": []
     }
   ]
 }
