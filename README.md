@@ -1,4 +1,4 @@
-# the-backgrounds by gvaste
+# <img src="icons/icon-64.png" width="32" height="32" alt=""> the-backgrounds by gvaste
 
 ![Six of the backgrounds: blue threads of light, northern lights, the sea under a low sun, the shadow of a window on a wall, drops of liquid metal and a folded ribbon.](docs/backgrounds.webp)
 
