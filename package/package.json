@@ -1,6 +1,6 @@
 {
   "name": "the-backgrounds",
-  "version": "0.2.0",
+  "version": "0.1.2",
   "description": "Animated WebGL2 backgrounds that loop without a jump. For React, for any page and as an HTML element.",
   "keywords": ["background", "animated", "webgl", "webgl2", "shader", "glsl", "react", "web-component"],
   "homepage": "https://backgrounds.gvaste.dev",

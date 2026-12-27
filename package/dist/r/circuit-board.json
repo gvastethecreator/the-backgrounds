@@ -9,7 +9,7 @@
     "background"
   ],
   "dependencies": [
-    "the-backgrounds@^0.2.0"
+    "the-backgrounds@^0.1.2"
   ],
   "docs": "Put <CircuitBoardBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
   "files": [
