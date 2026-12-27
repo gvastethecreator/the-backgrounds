@@ -2,7 +2,7 @@
 
 ![Six of the backgrounds: blue threads of light, northern lights, the sea under a low sun, the shadow of a window on a wall, drops of liquid metal and a folded ribbon.](docs/backgrounds.webp)
 
-Animated backgrounds for web pages, and effects to put over them. They are drawn live with WebGL2, and each one loops without a jump.
+39 animated backgrounds for web pages and 22 effects to put over them. They are drawn live with WebGL2, and each one loops without a jump.
 
 **Try them at <https://backgrounds.gvaste.dev>.** Choose one, change its controls, add effects and export it.
 
@@ -28,7 +28,9 @@ export default function Hero() {
 }
 ```
 
-One component for each background, with its controls as props, between 8 and 13 KB each with gzip before effects. Pass an ordered list of effects, each with its own variant, controls and mix. There is also a function for any page, an HTML element, `<the-background piece="plasma">`, and a registry for shadcn. [How to use it](package/README.md).
+The npm package includes 38 backgrounds and all 22 effects. Your Image takes a local file and is available in the studio and the GitHub catalog.
+
+Each component takes its controls as props and weighs between 8 and 17 KB with gzip before effects. Pass an ordered list of effects, each with its own variant, controls and mix. There is also a function for any page, an HTML element, `<the-background piece="plasma">`, and a registry for shadcn. [How to use it](package/README.md).
 
 ## In a program of your own
 

@@ -62,7 +62,7 @@ export default function Hero() {
 ```
 
 - For JavaScript, HTML, shadcn and effects, see [package/README.md](package/README.md).
-- One background with its player is between 8 and 13 KB with gzip. `pnpm package` says each one.
+- One background with its player is between 8 and 17 KB with gzip. `pnpm package` says each one.
 - The names and limits of the controls are in its types: `package/dist/npm/pieces/<id>.d.ts`, or `controls` in `shaders/backgrounds/<id>.ts`.
 - It has every background except those that take a photo or a video of the person. Each `the-backgrounds/effects/<id>` gives a function with typed controls, `variant` and `mix`. Only effects bring the compiler. The element loads the ones named in its JSON list.
 

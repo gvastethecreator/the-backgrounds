@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flow-stripes",
+  "type": "registry:component",
+  "title": "Flow Stripes",
+  "description": "Sand that the wind has combed into long ripples, with a low sun that draws every crest.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.2.0"
+  ],
+  "docs": "Put <FlowStripesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/flow-stripes-background.tsx",
+      "type": "registry:component",
+      "content": "import { FlowStripes, type FlowStripesProps } from \"the-backgrounds/react/flow-stripes\";\n\n/**\n * Sand that the wind has combed into long ripples, with a low sun that draws every crest.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function FlowStripesBackground(props: FlowStripesProps) {\n  return (\n    <FlowStripes\n      variant=\"dune\" // or \"tide\", \"macro\", \"drift\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

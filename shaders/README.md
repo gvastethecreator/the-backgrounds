@@ -164,6 +164,7 @@ If one is missing, write it in your file, with `$`. `lib/` belongs to all: two p
 12. In a loop inside another, Direct3D can take a variable that starts at 0, 1 or 64 for a whole number and drop its decimals. Start it at `1e-9`, or write the inner loop out.
 13. Do not keep points in an array to read them again. Working them out each time was faster.
 14. What is the same for the whole picture and costs a loop does not go in each pixel. Work it out in a pass of one row, or think of another way.
+15. Direct3D can unroll a loop with a fixed bound and take minutes to compile it. If startup is slow, try a bound known only at runtime and measure again with a cold cache.
 
 ## What makes a good one
 

@@ -30,3 +30,18 @@ This package has no code of others. Its shaders use what these people found out.
 - The two substances that feed and eat each other, in `shaders/backgrounds/reaction-diffusion.ts`: the model by Peter Gray and Stephen
   Scott, "Autocatalytic reactions in the isothermal, continuous stirred tank reactor", Chemical Engineering Science 39, 1984, as Karl
   Sims explains it, <https://www.karlsims.com/rd.html>. Written from the equations.
+
+- The shapes in Clouds, in `shaders/backgrounds/clouds.ts`, use the distance to nearby points from Steven Worley, "A Cellular
+  Texture Basis Function", SIGGRAPH 1996, and the smooth union by Inigo Quilez, <https://iquilezles.org/articles/smin/>.
+  The steps through empty space follow John C. Hart, "Sphere Tracing", The Visual Computer 12, 1996. The light that bounces
+  through the cloud follows Magnus Wrenninge and others, "Oz: The Great and Volumetric", SIGGRAPH 2013. The curve used to
+  enlarge the picture is from Edwin Catmull and Raphael Rom, "A Class of Local Interpolating Splines", 1974.
+
+- The way a crest ends in Flow Stripes, in `shaders/backgrounds/flow-stripes.ts`, follows the idea of phase in Tricard and
+  others, "Procedural Phasor Noise", ACM Transactions on Graphics 38 (4), 2019.
+
+- The lines that rise with the brightness of the picture in `shaders/effects/luma-lines.ts` follow the idea of the video
+  synthesizer by Steve Rutt and Bill Etra, 1973.
+
+- The order of the brushes in `shaders/effects/painterly.ts`, from large strokes to small details, follows Aaron Hertzmann,
+  "Painterly Rendering with Curved Brush Strokes of Multiple Sizes", SIGGRAPH 1998.

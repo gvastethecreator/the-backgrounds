@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clouds",
+  "type": "registry:component",
+  "title": "Clouds",
+  "description": "Large clouds with volume, lit by the sun or by the cities under them, and much clear sky.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.2.0"
+  ],
+  "docs": "Put <CloudsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/clouds-background.tsx",
+      "type": "registry:component",
+      "content": "import { Clouds, type CloudsProps } from \"the-backgrounds/react/clouds\";\n\n/**\n * Large clouds with volume, lit by the sun or by the cities under them, and much clear sky.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function CloudsBackground(props: CloudsProps) {\n  return (\n    <Clouds\n      variant=\"fair\" // or \"golden\", \"window\", \"storm\", \"city\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

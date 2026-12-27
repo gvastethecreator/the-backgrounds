@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ink",
+  "type": "registry:component",
+  "title": "Ink",
+  "description": "Drops of ink that open slowly in clear water, in fingers and folds as thin as a veil, or run into wet paper.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.2.0"
+  ],
+  "docs": "Put <InkBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/ink-background.tsx",
+      "type": "registry:component",
+      "content": "import { Ink, type InkProps } from \"the-backgrounds/react/ink\";\n\n/**\n * Drops of ink that open slowly in clear water, in fingers and folds as thin as a veil, or run into wet paper.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function InkBackground(props: InkProps) {\n  return (\n    <Ink\n      variant=\"india\" // or \"dyes\", \"white\", \"paper\", \"cream\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

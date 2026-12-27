@@ -13,7 +13,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <AuroraBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -33,7 +33,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <CausticsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -53,12 +53,32 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <CircuitBoardBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
         {
           "path": "components/circuit-board-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "clouds",
+      "type": "registry:component",
+      "title": "Clouds",
+      "description": "Large clouds with volume, lit by the sun or by the cities under them, and much clear sky.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.2.0"
+      ],
+      "docs": "Put <CloudsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/clouds-background.tsx",
           "type": "registry:component"
         }
       ]
@@ -73,7 +93,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <ColorBandsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -93,7 +113,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <DigitalRainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -113,12 +133,32 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <DotFieldBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
         {
           "path": "components/dot-field-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flow-stripes",
+      "type": "registry:component",
+      "title": "Flow Stripes",
+      "description": "Sand that the wind has combed into long ripples, with a low sun that draws every crest.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.2.0"
+      ],
+      "docs": "Put <FlowStripesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/flow-stripes-background.tsx",
           "type": "registry:component"
         }
       ]
@@ -133,7 +173,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <FoldedRibbonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -153,7 +193,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <FrostPaneBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -173,7 +213,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <GodRaysBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -193,7 +233,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <GuillocheBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -213,7 +253,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <HexGridBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -233,12 +273,32 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <HorizonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
         {
           "path": "components/horizon-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ink",
+      "type": "registry:component",
+      "title": "Ink",
+      "description": "Drops of ink that open slowly in clear water, in fingers and folds as thin as a veil, or run into wet paper.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.2.0"
+      ],
+      "docs": "Put <InkBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/ink-background.tsx",
           "type": "registry:component"
         }
       ]
@@ -253,7 +313,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <LinesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -273,7 +333,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <LiquidMetalBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -293,7 +353,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <LouvresBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -313,7 +373,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <MarbleBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -333,7 +393,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <MeshGradientBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -353,7 +413,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <MistRidgesBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -373,7 +433,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <NebulaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -393,7 +453,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <NightLightsBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -413,7 +473,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <OceanBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -433,7 +493,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <PlasmaBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -453,7 +513,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <PointTerrainBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -473,7 +533,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <RainOnGlassBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -493,7 +553,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <ReactionDiffusionBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -513,7 +573,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <SilkBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -533,7 +593,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <SkyClockBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -553,7 +613,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <SmokeBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -573,7 +633,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <SoapFilmBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -593,7 +653,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <StillWaterBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -613,7 +673,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <SynthwaveBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -633,12 +693,32 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <TopographyBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
         {
           "path": "components/topography-background.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tunnel",
+      "type": "registry:component",
+      "title": "Tunnel",
+      "description": "A place you walk through: a long passage of stone, with the light that falls in from outside.",
+      "author": "gvaste (https://github.com/gvastethecreator)",
+      "categories": [
+        "background"
+      ],
+      "dependencies": [
+        "the-backgrounds@^0.2.0"
+      ],
+      "docs": "Put <TunnelBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+      "files": [
+        {
+          "path": "components/tunnel-background.tsx",
           "type": "registry:component"
         }
       ]
@@ -653,7 +733,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <VoronoiBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [
@@ -673,7 +753,7 @@
         "background"
       ],
       "dependencies": [
-        "the-backgrounds@^0.1.1"
+        "the-backgrounds@^0.2.0"
       ],
       "docs": "Put <WindowLightBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
       "files": [

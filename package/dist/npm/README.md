@@ -1,7 +1,7 @@
 # the-backgrounds
 
-See the animated WebGL2 backgrounds and try their controls at <https://backgrounds.gvaste.dev>.
-Each background loops without a jump and weighs between 8 and 13 KB with its player, gzipped.
+Try the 38 WebGL2 backgrounds and 22 effects at <https://backgrounds.gvaste.dev>.
+Each background loops without a jump and weighs between 8 and 17 KB with its player, gzipped.
 
 ## Install from npm
 
@@ -153,7 +153,7 @@ Without React, `mountPlan(element, plan, options)`, and `player.update(plan)` to
 This script registers the same HTML element on a page without a build step.
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.1.1/element.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/the-backgrounds@0.2.0/element.js"></script>
 ```
 
 ## shadcn

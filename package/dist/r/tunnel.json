@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tunnel",
+  "type": "registry:component",
+  "title": "Tunnel",
+  "description": "A place you walk through: a long passage of stone, with the light that falls in from outside.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.2.0"
+  ],
+  "docs": "Put <TunnelBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/tunnel-background.tsx",
+      "type": "registry:component",
+      "content": "import { Tunnel, type TunnelProps } from \"the-backgrounds/react/tunnel\";\n\n/**\n * A place you walk through: a long passage of stone, with the light that falls in from outside.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function TunnelBackground(props: TunnelProps) {\n  return (\n    <Tunnel\n      variant=\"passage\" // or \"arcade\", \"stairs\", \"canyon\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}
