@@ -1,5 +1,5 @@
 import{a,l,n,o,r,s,t}from"../contract.js";import{a as e,n as c}from"../pyramid.js";var i={light:`
-      float lit = (.02 + 2.2 * pow(land.x, 1.6)) * (.3 + 1.3 * shade * shade) * alive;
+      float lit = (.02 + 2.2 * pow(max(land.x, 0.), 1.6)) * (.3 + 1.3 * shade * shade) * alive;
       vec3 drawn = hue * lit + vec3(.8) * pow(shade, 6.) * land.x * alive;
       // Between two lines there is land: its color and its light go from one to the other.
       float down = clamp((place - y) / max(place - before, 1e-4), 0., 1.), there = mix(born, last, down);
@@ -138,7 +138,7 @@ float $level(vec2 uv, float radius) {
       // What is above the lower side of the line less what is above the upper one is the part of the pixel it covers, however thin.
       float all = edge(under + .5 * wide, uTexel), body = edge(under - .5 * wide, uTexel), stroke = all - body;
       seen += open * (stroke * drawn + (all - stroke) * ground);
-      ${a===`glow`?`seen += open * (1. - all) * $ink * lit * .3 * exp(under / max(.55 * wide, .5 * uPx));`:``}
+      ${a===`glow`?`if (all < 1.) seen += open * (1. - all) * $ink * lit * .3 * exp(under / max(.55 * wide, .5 * uPx));`:``}
       open *= 1. - all;
       before = place;
       last = born;

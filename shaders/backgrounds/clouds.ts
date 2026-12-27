@@ -62,7 +62,7 @@ const VIEW = (kind: Kind) => `${WAYS(kind)}
     float at = 1. - exp(-3.6 * max(look.y, 0.));
     vec3 light = vec3(0.);
     ${kind === "city" ? "" : `// Next to the sun it has the colors of the horizon.
-    at *= 1. - .9 * exp(-5.5 * sqrt(near)) * $behind;`}
+    at *= 1. - .9 * exp(-5.5 * sqrt(max(near, 0.))) * $behind;`}
     // Several colors in a row, or the corners of the palette would show as lines.
     for (int i = 0; i < 6; i++) light += $colors(clamp(.29 + .35 * at + .024 * float(i), .35, .7)) / 6.;`}
     return ${kind === "city" ? "light" : "light + (1. - light) * $colors(1.) * (.2 * exp(-14. * near) + .8 * exp(-70. * near)) * $behind"};
@@ -272,6 +272,8 @@ const FROM_GROUND = `
         x *= mix(1., x * x, min(uFrame.y - 1., 1.));
         float back = $LENS / ($size * mix(1., uFrame.y, .3)) + .4;
         vec3 eye = vec3(vec2(.5 - x, -min($place.y, .75)) * uFrame / $LENS * back + vec2(0., .06), -back - .25);
+        // This view looks forward and above the horizon. Only the middle column can be parallel to a side wall.
+        if (look.x == 0.) look.x = 1e-8;
         vec3 a = (vec3(-1., 0., -1.) - eye) / look, b = (vec3(1., 1., .48) - eye) / look, first = min(a, b), last = max(a, b);
         vec4 seen = $through(vec4(0.), eye, look, sun, max(max(first.x, first.y), max(first.z, 0.)), min(min(last.x, last.y), last.z), .5);
         for (int i = 0; i < 7; i++) {

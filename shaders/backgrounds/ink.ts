@@ -25,7 +25,7 @@ type Pass = PassDefinition<typeof controls>;
 const TANK = `
 const float $wide = 1.35;
 /** How long a turn lasts, in seconds. In a very long loop there are several. */
-float $turn() { return uLoop / ceil(uLoop / 50. - .01); }
+float $turn() { return uLoop / max(1., ceil(uLoop / 50. - .01)); }
 /** Whether one drop comes from above and the other from below. Then they meet. */
 bool $facing() { return ($first.y < .5) != ($second.y < .5); }
 /** Part of its turn that each drop has lived. One comes half way through the other or, if they have to meet, sooner. */
@@ -245,7 +245,7 @@ vec3 $stain(vec3 back, vec3 sheet, vec3 core, vec3 rim, sampler2D from0, sampler
     // In the wet core, ink fills the pale gaps between threads. Keep the dry rim sharp.
     float density = mix(min(much, 1.5), .16, .42 * smoothstep(0., .6, -deep));
     float some = 9. * $strength * $there(age) * density * smoothstep(-wide, wide, -deep - .15 * thread.y) * mix(1.6, .5, min(length(p), 1.)) * (.85 + .5 * thread.y);
-    back *= pow(min(mix(core, rim, 1. - float(i) / 3.) / sheet, 1.), vec3(some * .5));
+    if (some > 0.) back *= pow(min(mix(core, rim, 1. - float(i) / 3.) / max(sheet, 1e-4), 1.), vec3(some * .5));
   }
   return back;
 }
@@ -342,6 +342,7 @@ export default defineBackground({
     },
   ],
   reads: { a0: "afrom0", a1: "afrom1", b0: "bfrom0", b1: "bfrom1", shade: "shade", paper: "paper" },
+  // When a drop disappears, the exponent is zero. Only then must even black ink have a positive base.
   glsl: ({ scene }) => scene === "paper" ? STAIN : `${look(scene)}
   vec4 $background(vec2 uv) {
     vec2 away = centered(uv) - centered(vec2(.5 * ($first.x + $second.x), .4));
@@ -356,7 +357,7 @@ export default defineBackground({
     vec3 water = $colors(glow + .22 * (1. - exp(-.4 * texture($shade, at).x)));
     vec3 seen = water * exp(-far.y) + far.x * other * (.5 * water + exp(-dim * (1.4 - other)));
     return vec4(seen * exp(-near.y) + near.x * ink * (.5 * water + exp(-dim * (1.4 - ink))), 1.);` : `// It takes light away or, if it is lighter than the water, covers it.
-    vec3 water = max($colors(glow), 1e-4), seen = mix(water, other, step(water, other) * (1. - exp(-far.y))) * pow(min(other / water, 1.), vec3(far.y));
-    return vec4(mix(seen, ink, step(water, ink) * (1. - exp(-near.y))) * pow(min(ink / water, 1.), vec3(near.y)), 1.);`}
+    vec3 water = max($colors(glow), 1e-4), seen = mix(water, other, step(water, other) * (1. - exp(-far.y))) * pow(clamp(other / water, 1e-4 * step(far.y, 0.), 1.), vec3(far.y));
+    return vec4(mix(seen, ink, step(water, ink) * (1. - exp(-near.y))) * pow(clamp(ink / water, 1e-4 * step(near.y, 0.), 1.), vec3(near.y)), 1.);`}
   }`,
 });
