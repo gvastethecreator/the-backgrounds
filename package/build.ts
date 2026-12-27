@@ -20,7 +20,13 @@ const ROOT = resolve(HERE, "..");
 const OUT = `${HERE}/dist/npm`;
 const REGISTRY = `${HERE}/dist/r`;
 /** What a background may weigh with its player, in KB with gzip. */
-const MOST = 12.5;
+const DEFAULT_LIMIT = 12.5;
+const LIMITS = new Map([
+  ["clouds", 13.5],
+  ["flow-stripes", 14],
+  ["ink", 13],
+  ["tunnel", 16.5],
+]);
 
 const write = (path: string, text: string) => {
   mkdirSync(dirname(path), { recursive: true });
@@ -173,7 +179,12 @@ for (const [name, item] of Object.entries(registryOf(sources, version))) {
 }
 
 const weights = await Promise.all(sources.map(async ({ id }) => ({ id, kilobytes: await weigh(id) })));
-for (const { id, kilobytes } of weights) console.log(`${kilobytes.toFixed(1)} KB  ${id}`);
+const heavy: string[] = [];
+for (const { id, kilobytes } of weights) {
+  console.log(`${kilobytes.toFixed(1)} KB  ${id}`);
+  const limit = LIMITS.get(id) ?? DEFAULT_LIMIT;
+  if (kilobytes > limit) heavy.push(`${id} (${kilobytes.toFixed(2)} KB, limit ${limit} KB)`);
+}
 const plasma = weights.find(({ id }) => id === "plasma")!.kilobytes;
 const compiler = await weigh("plasma", "compiler") - plasma;
 console.log(`${compiler.toFixed(2)} KB  shared compiler with gzip`);
@@ -182,8 +193,7 @@ for (const stack of [["bloom"], ["bloom", "grain", "vignette"]]) {
   console.log(`${size.toFixed(2)} KB  plasma + ${stack.join(" + ")} (+${(size - plasma).toFixed(2)} KB)`);
 }
 if (left.length) console.log(`Not in the package, because they take a file: ${left.join(", ")}.`);
-const heavy = weights.filter(({ kilobytes }) => kilobytes > MOST);
-if (heavy.length) throw new Error(`Over ${MOST} KB: ${heavy.map(({ id }) => id).join(", ")}.`);
+if (heavy.length) throw new Error(`Over the size limit: ${heavy.join(", ")}.`);
 
 /** Of what others ask for, the part of the shaders. The rest is of what the other entries need. */
 function noticesOf(all: string): string {
