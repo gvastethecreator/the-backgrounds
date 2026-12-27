@@ -37,7 +37,7 @@ Each component takes its controls as props and weighs between 8 and 17 KB with g
 Install from GitHub for the compiler, player and project files. Only the GitHub distribution includes the entries below.
 
 ```bash
-pnpm add "github:gvastethecreator/the-backgrounds#e0ef61e116ceefc0d0d7b9957695928ce76d901a"
+pnpm add "github:gvastethecreator/the-backgrounds#656af8baba16b56c90dee9bc0d181b423e7a38b9"
 ```
 
 **To play plans, use `the-backgrounds/player`.** A plan is plain data: the shaders, their values and the order to draw them. This entry is stable: its names and what they do stay.
