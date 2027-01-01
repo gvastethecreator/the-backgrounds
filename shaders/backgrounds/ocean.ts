@@ -3,7 +3,8 @@ import { choice, defineBackground, main, number, palette, percent, point } from 
 /** The light that comes from `look`, with the sun at `sun`. All of them with y up. */
 const SKIES = {
   clear: `
-    vec3 light = sky(look, sun, $colors(.7), $haze);
+    // The air is a share of the three lights, and pure black has none to share.
+    vec3 light = sky(look, sun, max($colors(.7), .002), $haze);
     // Thin clouds, very far.
     vec2 far = look.xz / (look.y + .12);
     float cloud = ramp(fbm2(far * vec2(.35, 1.1) + .5 * noise2(far * .6, $seed(5), turn).x, 5, .52, $seed(4), turn, 0.).x, .02, .32);
@@ -24,7 +25,7 @@ const SKIES = {
 /** What is drawn of the sun itself, at `off` short sides from its middle, and in `lamp` the light that it sends to the water. */
 const SUNS = {
   clear: `
-    vec3 lamp = 2. * $colors(1.) * sunlight(max(sun.y, .02), $colors(.7), .4 * $haze);
+    vec3 lamp = 2. * $colors(1.) * sunlight(max(sun.y, .02), max($colors(.7), .002), .4 * $haze);
     light = $glare(light, pow(lamp, vec3(.4)) * (5. * ramp(length(off), .03, .022) + .5 * exp(-length(off) / .05)));`,
   overcast: "",
   moon: `
