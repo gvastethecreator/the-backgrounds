@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aftershift",
+  "type": "registry:component",
+  "title": "Aftershift",
+  "description": "A glowing wave that rises over black and drags echoes and fine rows of light behind it.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <AftershiftBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/aftershift-background.tsx",
+      "type": "registry:component",
+      "content": "import { Aftershift, type AftershiftProps } from \"the-backgrounds/react/aftershift\";\n\n/**\n * A glowing wave that rises over black and drags echoes and fine rows of light behind it.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function AftershiftBackground(props: AftershiftProps) {\n  return (\n    <Aftershift\n      variant=\"ultraviolet\" // or \"ember\", \"tide\", \"silver\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

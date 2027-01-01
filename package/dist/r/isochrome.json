@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "isochrome",
+  "type": "registry:component",
+  "title": "Isochrome",
+  "description": "Wide bands of white, amber and blue light that bend slowly around the dark, as in pressed glass.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <IsochromeBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/isochrome-background.tsx",
+      "type": "registry:component",
+      "content": "import { Isochrome, type IsochromeProps } from \"the-backgrounds/react/isochrome\";\n\n/**\n * Wide bands of white, amber and blue light that bend slowly around the dark, as in pressed glass.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function IsochromeBackground(props: IsochromeProps) {\n  return (\n    <Isochrome\n      variant=\"daylight\" // or \"rose\", \"lagoon\", \"filament\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

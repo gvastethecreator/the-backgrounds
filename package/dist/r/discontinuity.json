@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "discontinuity",
+  "type": "registry:component",
+  "title": "Discontinuity",
+  "description": "A slanted crack of light broken into steps, with thin glowing blades in two colors that slide past each other.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <DiscontinuityBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/discontinuity-background.tsx",
+      "type": "registry:component",
+      "content": "import { Discontinuity, type DiscontinuityProps } from \"the-backgrounds/react/discontinuity\";\n\n/**\n * A slanted crack of light broken into steps, with thin glowing blades in two colors that slide past each other.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function DiscontinuityBackground(props: DiscontinuityProps) {\n  return (\n    <Discontinuity\n      variant=\"fault\" // or \"ember\", \"glacier\", \"orchid\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

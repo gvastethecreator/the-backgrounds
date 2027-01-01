@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "offbeat",
+  "type": "registry:component",
+  "title": "Offbeat",
+  "description": "A leaning beam of thin horizontal dashes, with a different color on each side, that a slow pulse shakes apart.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <OffbeatBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/offbeat-background.tsx",
+      "type": "registry:component",
+      "content": "import { Offbeat, type OffbeatProps } from \"the-backgrounds/react/offbeat\";\n\n/**\n * A leaning beam of thin horizontal dashes, with a different color on each side, that a slow pulse shakes apart.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function OffbeatBackground(props: OffbeatProps) {\n  return (\n    <Offbeat\n      variant=\"pulse\" // or \"ice\", \"acid\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

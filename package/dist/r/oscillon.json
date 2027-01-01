@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "oscillon",
+  "type": "registry:component",
+  "title": "Oscillon",
+  "description": "A white-hot line draws a slow knot and leaves a woven sheet of deep blue light that shines in its folds.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <OscillonBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/oscillon-background.tsx",
+      "type": "registry:component",
+      "content": "import { Oscillon, type OscillonProps } from \"the-backgrounds/react/oscillon\";\n\n/**\n * A white-hot line draws a slow knot and leaves a woven sheet of deep blue light that shines in its folds.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function OscillonBackground(props: OscillonProps) {\n  return (\n    <Oscillon\n      variant=\"cobalt\" // or \"copper\", \"phosphor\", \"graphite\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

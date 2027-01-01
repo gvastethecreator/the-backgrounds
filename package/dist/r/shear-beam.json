@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shear-beam",
+  "type": "registry:component",
+  "title": "Shear Beam",
+  "description": "A cone of straight light rays crosses itself at one bright point over black.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <ShearBeamBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/shear-beam-background.tsx",
+      "type": "registry:component",
+      "content": "import { ShearBeam, type ShearBeamProps } from \"the-backgrounds/react/shear-beam\";\n\n/**\n * A cone of straight light rays crosses itself at one bright point over black.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function ShearBeamBackground(props: ShearBeamProps) {\n  return (\n    <ShearBeam\n      variant=\"ember\" // or \"glacier\", \"ultraviolet\", \"silver\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

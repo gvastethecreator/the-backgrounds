@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cusp-light",
+  "type": "registry:component",
+  "title": "Cusp Light",
+  "description": "Light bent by a curved glass gathers into sharp white folds, over a deep cold glow with a warm edge.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <CuspLightBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/cusp-light-background.tsx",
+      "type": "registry:component",
+      "content": "import { CuspLight, type CuspLightProps } from \"the-backgrounds/react/cusp-light\";\n\n/**\n * Light bent by a curved glass gathers into sharp white folds, over a deep cold glow with a warm edge.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function CuspLightBackground(props: CuspLightProps) {\n  return (\n    <CuspLight\n      variant=\"crystal\" // or \"cusp\", \"amber\", \"orchid\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

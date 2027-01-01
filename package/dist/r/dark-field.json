@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dark-field",
+  "type": "registry:component",
+  "title": "Dark Field",
+  "description": "Thin white threads of light run side by side in the dark, fold over like a hairpin and glow red where they bend.",
+  "author": "gvaste (https://github.com/gvastethecreator)",
+  "categories": [
+    "background"
+  ],
+  "dependencies": [
+    "the-backgrounds@^0.1.3"
+  ],
+  "docs": "Put <DarkFieldBackground /> inside an element with the classes \"relative isolate\", and your content after it.",
+  "files": [
+    {
+      "path": "components/dark-field-background.tsx",
+      "type": "registry:component",
+      "content": "import { DarkField, type DarkFieldProps } from \"the-backgrounds/react/dark-field\";\n\n/**\n * Thin white threads of light run side by side in the dark, fold over like a hairpin and glow red where they bend.\n *\n * It fills its parent, which needs `relative isolate`. Your editor lists its controls: they go here, or where it is used.\n * Built with the-backgrounds by GVASTE (https://github.com/gvastethecreator/the-backgrounds)\n */\nexport function DarkFieldBackground(props: DarkFieldProps) {\n  return (\n    <DarkField\n      variant=\"ember\" // or \"flood\", \"glacier\", \"aurum\"\n      pauseButton\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}
